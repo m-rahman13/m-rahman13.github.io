@@ -172,20 +172,72 @@ document.addEventListener('keydown', e => {
   }
 })
 
-// YouTube embeds need a web origin. Local file previews open the video directly.
-if (location.protocol === 'https:' || location.protocol === 'http:') {
-  document.querySelectorAll('.demo-preview').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return
-      event.preventDefault()
-      const player = document.createElement('iframe')
-      player.title = link.getAttribute('aria-label')
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
-      player.referrerPolicy = 'strict-origin-when-cross-origin'
-      const id = new URL(link.href).searchParams.get('v')
-      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'
-      link.replaceWith(player)
-      player.focus()
+// YouTube requires a web origin. Keep direct image links for file:// and blocked scripts.
+const demos = document.querySelectorAll('.demo')
+if (demos.length && /^https?:$/.test(location.protocol)) {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  window.onYouTubeIframeAPIReady = () => {
+    demos.forEach(demo => {
+      const preview = demo.querySelector('.demo-preview')
+      const videoId = new URL(preview.href).searchParams.get('v')
+      let visible = false
+      let player
+      let ready = false
+      let pausedByVisitor = false
+      let manual = false
+
+      function syncVideo() {
+        const inView = visible && !document.hidden
+        if (!inView || (preference.matches && !manual)) {
+          if (ready) player.pauseVideo()
+          return
+        }
+        if (!player) {
+          const slot = document.createElement('div')
+          preview.after(slot)
+          player = new YT.Player(slot, {
+            host: 'https://www.youtube-nocookie.com',
+            videoId,
+            playerVars: { origin: location.origin, playsinline: 1, loop: 1, playlist: videoId, controls: 1 },
+            events: {
+              onReady({target}) {
+                ready = true
+                target.mute()
+                preview.hidden = true
+                target.getIframe().title = preview.getAttribute('aria-label')
+                if (manual) target.getIframe().focus()
+                syncVideo()
+              },
+              onStateChange({data}) {
+                if (data === YT.PlayerState.PAUSED && visible && !document.hidden) pausedByVisitor = true
+                if (data === YT.PlayerState.PLAYING) pausedByVisitor = false
+              },
+              onError({target}) {
+                target.destroy()
+                preview.hidden = false
+                preview.removeEventListener('click', start)
+              }
+            }
+          })
+        } else if (ready && !pausedByVisitor) player.playVideo()
+      }
+      function start(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return
+        event.preventDefault()
+        manual = true
+        visible = true
+        syncVideo()
+      }
+      preview.addEventListener('click', start)
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.35
+        syncVideo()
+      }, {threshold: [0, 0.35]}).observe(demo)
+      document.addEventListener('visibilitychange', syncVideo)
+      preference.addEventListener('change', syncVideo)
     })
-  })
+  }
+  const api = document.createElement('script')
+  api.src = 'https://www.youtube.com/iframe_api'
+  document.head.append(api)
 }

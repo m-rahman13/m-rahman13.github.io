@@ -183,3 +183,6 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .demo-preview:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#071b32e6;color:white;padding:8px 22px;font-size:24px;border-radius:12px}
 .demo-preview:hover:after,.demo-preview:focus-visible:after{background:#00746b}
 .demo-link{display:inline-block;font:500 13px/1.6 var(--mono);color:var(--teal);padding:8px 0}
+
+.demo-preview[hidden],.demo-preview:not([hidden])+iframe{display:none}
+.demo iframe{height:auto}
