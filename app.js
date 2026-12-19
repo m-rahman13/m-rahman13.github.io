@@ -56,7 +56,7 @@ if (document.querySelector("#viewer")) {
         event.preventDefault()
         photos = links.map(a => ({src: a.href, alt: a.querySelector('img').alt}))
         achievement = ''
-        previous.hidden = next.hidden = false
+        previous.hidden = next.hidden = photos.length < 2
         showPhoto(index)
         viewer.showModal()
       })

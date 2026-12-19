@@ -289,7 +289,6 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .prototype h3{margin:0}
 .prototype p,.prototype .tags{margin:0}
 .prototype-photos{margin-top:auto}
-.prototype-photos a{display:none}
-.prototype-photos a:first-child{display:block;text-align:center;color:var(--teal);cursor:zoom-in}
+.prototype-photos a{display:block;text-align:center;color:var(--teal);cursor:zoom-in}
 .prototype-photos img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
 .prototype-photos a:hover small{text-decoration:underline}
