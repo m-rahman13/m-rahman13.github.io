@@ -31,3 +31,7 @@ Mask identifiers before upload. The rover certificate confirms participation onl
 ## Page map
 
 About lives in index.html. Each module has its own file, named after the menu destination. projects.html links to bs-projects.html, ms-projects.html and industry-projects.html. publications.html combines research focus, publications and research experience. focus.html redirects to it. experience.html lists professional roles. Edit the corresponding page directly. The static header is repeated in each page for navigation without a server. Keep the current page marker when adjusting links. The old section bookmarks are handled by app.js. Shared styling and interactions live in style.css and app.js.
+
+## Typography
+
+Space Grotesk and JetBrains Mono use local Latin variable WOFF2 files from Fontsource 5.3.1. Keep the licenses in fonts/. Change --sans and --mono in style.css to adjust the pairing.
