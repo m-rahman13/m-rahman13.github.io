@@ -251,3 +251,11 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 #certifications .gallery li{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex}
 #certifications .cert{padding:18px;align-content:space-between}
 @media(max-width:850px){.honor,.honor-media{grid-template-columns:1fr;gap:12px}.honor img{max-height:300px;object-fit:contain}.honor img.team{background:none}#certifications .gallery{grid-template-columns:1fr}.showcase a:last-child h2{font-size:20px}}
+
+.proof{display:flex;gap:14px;align-items:flex-start;justify-content:center}
+.proof .cert,#certifications .cert{display:block;cursor:zoom-in;text-align:center;min-width:0}
+.proof .cert{padding:0;text-decoration:none;font-size:14px}
+.proof img,#certifications .cert img{display:block;object-fit:contain;width:100%;height:clamp(150px,17vw,225px);margin-bottom:10px}
+.proof img{background:transparent}
+#certifications .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.proof .cert:hover span,#certifications .cert:hover span{text-decoration:underline}
