@@ -21,3 +21,7 @@ Open index.html directly or run python -m http.server 8000 from this folder and 
 ## Review and release
 
 Preview on a phone and desktop. Test keyboard focus, Escape, all project destinations, diagrams, both themes and the CV download. Verify permission to publish each image and video. Merge only after review. For branch-based GitHub Pages hosting use main and the repository root under Settings → Pages. Keep relative URLs for local previews.
+
+## Certificates
+
+Click an achievement in Awards or the industrial training entry under Industry to open its PDF in a new tab. Store public copies in assets/certificates and duplicate an existing .cert link for new entries. Check scans for identifiers before upload. The training and class representative copies mask student roll numbers. The rover PDF documents participation only.

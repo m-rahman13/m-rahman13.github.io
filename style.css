@@ -110,3 +110,8 @@ h1{font-size:clamp(34px,8vw,53px)}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cert{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;width:100%;color:var(--ink);font-weight:600;padding:6px 0}
+.cert span{flex:1 1 320px}
+.cert small{margin:0;border-bottom:1px solid currentColor}
+.cert:hover{color:var(--teal)}
