@@ -176,3 +176,10 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .interests figcaption{font:500 20px/1.35 Oswald,sans-serif;color:var(--ink);margin-top:14px;text-wrap:balance}
 @media(max-width:1000px){.interests{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:580px){.interests{grid-template-columns:repeat(2,minmax(0,1fr))}.interests figcaption{font-size:17px}}
+
+.demo{margin-bottom:14px}
+.demo-preview,.demo iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;background:#092239;border-radius:9px;overflow:hidden}
+.demo-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.demo-preview:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#071b32e6;color:white;padding:8px 22px;font-size:24px;border-radius:12px}
+.demo-preview:hover:after,.demo-preview:focus-visible:after{background:#00746b}
+.demo-link{display:inline-block;font:500 13px/1.6 var(--mono);color:var(--teal);padding:8px 0}

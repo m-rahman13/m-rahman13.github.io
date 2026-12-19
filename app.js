@@ -171,3 +171,21 @@ document.addEventListener('keydown', e => {
     menu.focus()
   }
 })
+
+// YouTube embeds need a web origin. Local file previews open the video directly.
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  document.querySelectorAll('.demo-preview').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      const player = document.createElement('iframe')
+      player.title = link.getAttribute('aria-label')
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      player.referrerPolicy = 'strict-origin-when-cross-origin'
+      const id = new URL(link.href).searchParams.get('v')
+      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'
+      link.replaceWith(player)
+      player.focus()
+    })
+  })
+}
