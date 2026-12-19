@@ -292,3 +292,6 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .prototype-photos a{display:block;text-align:center;color:var(--teal);cursor:zoom-in}
 .prototype-photos img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
 .prototype-photos a:hover small{text-decoration:underline}
+
+a.institution{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.institution:hover,a.institution:focus-visible{text-decoration-thickness:2px}
