@@ -40,9 +40,9 @@ if (document.querySelector("#viewer")) {
     card.addEventListener('click', event => {
       if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
       event.preventDefault()
-      achievement = card.querySelector('span').textContent
+      achievement = card.querySelector('img')?.alt || card.querySelector('span').textContent
       const key = card.href.split('/').pop()
-      photos = [{src: card.href, alt: 'Certificate for ' + achievement}, ...(extraPhotos[key] || [])]
+      photos = [{src: card.href, alt: card.querySelector('img')?.alt || achievement}, ...(extraPhotos[key] || [])]
       previous.hidden = next.hidden = photos.length === 1
       showPhoto(0)
       viewer.showModal()

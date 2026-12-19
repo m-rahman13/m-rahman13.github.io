@@ -238,7 +238,7 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 @media(min-width:769px) and (max-width:1180px){nav{font-size:14px;gap:4px}nav a{padding:7px 5px}}
 @media(min-width:769px) and (max-width:850px){nav{font-size:13px;gap:2px}}
 .showcase a:last-child h2{font-size:clamp(18px,1.85vw,26px)}
-#awards h2,#certifications h2{font:500 clamp(30px,3vw,42px)/1.25 Oswald,sans-serif;text-transform:uppercase}
+#awards h2,#certifications h2,#affiliation h2{font:500 clamp(30px,3vw,42px)/1.25 Oswald,sans-serif;text-transform:uppercase}
 .honor{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
 .honor .year{font:500 20px/1.5 var(--mono);color:var(--teal)}
 .honor h3{font:450 26px/1.25 Oswald,sans-serif;letter-spacing:0;margin:0 0 10px}
@@ -259,3 +259,12 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .proof img{background:transparent}
 #certifications .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .proof .cert:hover span,#certifications .cert:hover span{text-decoration:underline}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.roles article{border-top:1px solid var(--line);padding-top:20px}
+.roles img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:18px;cursor:zoom-in}
+.roles span{font:600 16px/1.5 var(--mono);color:var(--teal)}
+.roles h3{font:450 26px/1.25 Oswald,sans-serif;margin:6px 0}
+.roles p{margin:6px 0}
+.roles a:hover h3,.roles p+a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.roles{grid-template-columns:1fr}}
