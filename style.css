@@ -14,10 +14,11 @@ header{position:sticky;top:0;background:var(--card);color:var(--ink);z-index:4;b
 .bar{height:74px}
 .brand{font-size:21px;font-weight:750;gap:10px;margin-right:auto}
 .brand svg,summary,.meta,.item-sub,.item-date,small,footer a{color:var(--teal)}
-nav{font-size:15px;font-weight:600;gap:clamp(15px,1.8vw,29px)}
+nav{font:0.82rem/1.5 Consolas,monospace;gap:16px;color:var(--text)}
+nav a:hover,nav summary:hover,nav details[open] summary{color:var(--teal);text-decoration:none}
 nav details{position:relative}
 nav summary{list-style:none;color:inherit}
-nav summary:after{content:" ⌄"}
+nav summary:after{content:" ▾"}
 nav details div{position:absolute;background:var(--card);box-shadow:0 8px 28px #00162b26;padding:12px;width:165px;border-radius:10px}
 nav a{display:block;padding:9px 0}
 button{border:1px solid var(--line);background:none;border-radius:50%;width:40px;height:40px;font-size:23px;color:inherit}
@@ -66,11 +67,23 @@ details .diagram{height:auto;max-height:390px}
 .item-sub,.meta,.item-date{font-size:15px;margin-top:5px}
 footer{text-align:center;padding:35px;background:var(--card)}
 @media(max-width:1100px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:769px) and (max-width:1040px){
+.bar{width:96%;gap:10px}
+nav{gap:10px;font-size:12px}
+.brand{font-size:17px;gap:6px}
+}
+@media(min-width:769px) and (max-width:880px){
+.bar{height:auto;flex-wrap:wrap;gap:0;padding-top:6px}
+nav{order:3;width:100%;justify-content:flex-end;gap:16px;font-size:13px}
+html{scroll-padding-top:95px}
+}
+@media(max-width:768px){
 #menu{display:block}
 nav{display:none;position:absolute;top:100%;left:0;background:var(--card);padding:15px 5%;width:100%;max-height:80vh;overflow:auto}
 nav.open{display:block}
 nav details div{position:static;box-shadow:none}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
 .bar{gap:10px;height:64px}

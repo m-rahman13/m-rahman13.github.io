@@ -2,6 +2,20 @@ const nav = document.querySelector('nav')
 const menu = document.querySelector('#menu')
 const mode = document.querySelector('#mode')
 const projects = nav.querySelector('details')
+let hoverOpened = false
+projects.onpointerenter = e => {
+  if (e.pointerType === 'mouse' && innerWidth > 768 && !projects.open) {
+    projects.open = hoverOpened = true
+  }
+}
+projects.querySelector('summary').onclick = e => {
+  if (hoverOpened && e.detail) e.preventDefault()
+  hoverOpened = false
+}
+projects.onpointerleave = () => {
+  if (hoverOpened && !projects.matches(':focus-within')) projects.open = false
+  hoverOpened = false
+}
 function theme(dark) {
   document.documentElement.classList.toggle('dark', dark)
   mode.setAttribute('aria-pressed', String(dark))
