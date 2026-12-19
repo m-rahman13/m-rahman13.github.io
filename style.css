@@ -86,7 +86,7 @@ footer{text-align:center;padding:35px;background:var(--card)}
 nav{gap:10px;font-size:12px}
 .brand{font-size:17px;gap:6px}
 }
-@media(min-width:769px) and (max-width:880px){
+@media(min-width:769px) and (max-width:955px){
 .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:6px}
 nav{order:3;width:100%;justify-content:flex-end;gap:16px;font-size:13px}
 html{scroll-padding-top:95px}
@@ -140,3 +140,9 @@ body:has(#viewer[open]){overflow:hidden}
 #projects h2{color:var(--teal)}
 #content:focus{outline:none}
 @media(max-width:768px){nav details div{width:100%}}
+
+.jump{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px}
+.jump a{border-bottom:1px solid currentColor;padding:5px 0}
+.hero h3{margin:24px 0 0}
+.hero .shortcuts{font-size:15px}
+#publications h3.subsection-title{margin-top:28px}

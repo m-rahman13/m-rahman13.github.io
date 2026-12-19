@@ -1,5 +1,5 @@
 // Preserve bookmarks from the original single-page site.
-const legacyPages = {'focus': 'focus.html', 'ms-projects': 'ms-projects.html', 'bs-projects': 'bs-projects.html', 'industry-projects': 'industry-projects.html', 'publications': 'publications.html', 'research-exp': 'experience.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'skills': 'skills.html', 'awards': 'awards.html', 'projects': 'projects.html'}
+const legacyPages = {'focus': 'publications.html#focus', 'ms-projects': 'ms-projects.html', 'bs-projects': 'bs-projects.html', 'industry-projects': 'industry-projects.html', 'publications': 'publications.html#publications', 'research-exp': 'publications.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'skills': 'skills.html', 'awards': 'awards.html', 'projects': 'projects.html'}
 function followBookmark() {
   const key = location.hash.slice(1)
   if (Object.hasOwn(legacyPages, key)) location.replace(legacyPages[key])
@@ -7,6 +7,9 @@ function followBookmark() {
 if (document.querySelector('#about')) {
   followBookmark()
   window.addEventListener('hashchange', followBookmark)
+}
+if (location.hash === '#research-exp' && document.querySelector('#experience')) {
+  location.replace('publications.html#research-exp')
 }
 const nav = document.querySelector('nav')
 if (document.querySelector("#viewer")) {
