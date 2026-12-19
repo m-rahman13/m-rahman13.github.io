@@ -284,3 +284,11 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .rsr span{color:var(--teal);text-decoration:underline;font-size:15px}
 .rsr img{display:block;width:100%;cursor:zoom-in}
 @media(max-width:760px){.rsr{grid-template-columns:1fr;gap:16px}}
+
+.prototype{display:flex;flex-direction:column;gap:18px}
+.prototype h3{margin:0}
+.prototype-photos{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prototype-photos a{aspect-ratio:1;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.prototype-photos a:first-child{grid-column:1/-1;aspect-ratio:4/5}
+.prototype-photos img{display:block;width:100%;height:100%;object-fit:cover}
+.prototype-photos a:is(:hover,:focus-visible){outline:3px solid var(--teal);outline-offset:2px}

@@ -48,18 +48,20 @@ if (document.querySelector("#viewer")) {
       viewer.showModal()
     })
   })
-  const roverLinks = [...document.querySelectorAll('.rover-photos a')]
-  roverLinks.forEach((link, index) => {
-    link.addEventListener('click', event => {
-      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
-      event.preventDefault()
-      photos = roverLinks.map(a => ({src: a.href, alt: a.querySelector('img').alt}))
-      achievement = ''
-      previous.hidden = next.hidden = false
-      showPhoto(index)
-      viewer.showModal()
+  for (const gallery of document.querySelectorAll('.rover-photos, .prototype-photos')) {
+    const links = [...gallery.querySelectorAll('a')]
+    links.forEach((link, index) => {
+      link.addEventListener('click', event => {
+        if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
+        event.preventDefault()
+        photos = links.map(a => ({src: a.href, alt: a.querySelector('img').alt}))
+        achievement = ''
+        previous.hidden = next.hidden = false
+        showPhoto(index)
+        viewer.showModal()
+      })
     })
-  })
+  }
   previous.onclick = () => showPhoto(current - 1)
   next.onclick = () => showPhoto(current + 1)
   dismiss.onclick = () => viewer.close()
