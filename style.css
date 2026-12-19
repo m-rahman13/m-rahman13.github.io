@@ -254,7 +254,7 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 
 .proof{display:flex;gap:14px;align-items:flex-start;justify-content:center}
 .proof .cert,#certifications .cert{display:block;cursor:zoom-in;text-align:center;min-width:0}
-.proof .cert{padding:0;text-decoration:none;font-size:14px}
+.proof .cert{flex:1 1 0;padding:0;text-decoration:none;font-size:14px}
 .proof img,#certifications .cert img{display:block;object-fit:contain;width:100%;height:clamp(150px,17vw,225px);margin-bottom:10px}
 .proof img{background:transparent}
 #certifications .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
