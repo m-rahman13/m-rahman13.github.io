@@ -54,8 +54,8 @@ h2,h3,.item-title{color:var(--ink);line-height:1.3;letter-spacing:-.025em}
 h2{font-size:clamp(28px,3vw,40px);margin:0 0 26px}
 
 h3{font-size:21px;margin:0 0 12px}
-.grid,.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
 .card,.skill-box,.logo-list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin:0;list-style:none}
 .card{transition:transform .25s}
 .card:hover{transform:translateY(-4px)}
@@ -94,7 +94,7 @@ nav.open{display:block}
 @media(max-width:760px){
 .bar{gap:10px;height:64px}
 .brand{font-size:18px}
-.hero,.grid,.skills-grid{grid-template-columns:1fr}
+.hero,.grid{grid-template-columns:1fr}
 .hero{padding:44px 0 24px;gap:18px}
 .hero img{max-width:390px;margin:auto}
 h1{font-size:clamp(34px,8vw,53px)}
@@ -222,3 +222,20 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 #recent a:hover{color:white}
 @media(max-width:850px){#recent{grid-template-columns:1fr}}
 @media(max-width:500px){#recent li{grid-template-columns:1fr;gap:4px}}
+
+@media(min-width:769px) and (max-width:1180px){nav{font-size:14px;gap:4px}nav a{padding:7px 5px}}
+@media(min-width:769px) and (max-width:850px){nav{font-size:13px;gap:2px}}
+.showcase a:last-child h2{font-size:clamp(18px,1.85vw,26px)}
+#awards h2,#certifications h2{font:500 clamp(30px,3vw,42px)/1.25 Oswald,sans-serif;text-transform:uppercase}
+.honor{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.honor .year{font:500 20px/1.5 var(--mono);color:var(--teal)}
+.honor h3{font:450 26px/1.25 Oswald,sans-serif;letter-spacing:0;margin:0 0 10px}
+.honor p{margin:0 0 10px}
+.honor a{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.honor-media{grid-template-columns:140px 1fr 33%;align-items:center}
+.honor img{display:block;width:100%;max-height:215px;object-fit:contain;background:white;border-radius:8px}
+.honor img.team{object-fit:cover}
+#certifications .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:none;border:0;padding:0}
+#certifications .gallery li{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex}
+#certifications .cert{padding:18px;align-content:space-between}
+@media(max-width:850px){.honor,.honor-media{grid-template-columns:1fr;gap:12px}.honor img{max-height:300px;object-fit:contain}.honor img.team{background:none}#certifications .gallery{grid-template-columns:1fr}.showcase a:last-child h2{font-size:20px}}

@@ -1,5 +1,5 @@
 // Preserve bookmarks from the original single-page site.
-const legacyPages = {'focus': 'publications.html#focus', 'ms-projects': 'projects.html#ms-projects', 'bs-projects': 'projects.html#bs-projects', 'industry-projects': 'projects.html#industry-projects', 'publications': 'publications.html#publications', 'research-exp': 'publications.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'skills': 'skills.html', 'awards': 'awards.html', 'projects': 'projects.html'}
+const legacyPages = {'focus': 'publications.html#focus', 'ms-projects': 'projects.html#ms-projects', 'bs-projects': 'projects.html#bs-projects', 'industry-projects': 'projects.html#industry-projects', 'publications': 'publications.html#publications', 'research-exp': 'publications.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'awards': 'awards.html', 'projects': 'projects.html'}
 function followBookmark() {
   const key = location.hash.slice(1)
   if (Object.hasOwn(legacyPages, key)) location.replace(legacyPages[key])
@@ -18,6 +18,10 @@ if (document.querySelector("#viewer")) {
   const [previous, next, dismiss] = viewer.querySelectorAll('button')
   // Extra photos are grouped by the filename of each achievement's certificate.
   const extraPhotos = {
+    'ogrodoot.jpg': [
+      {src: 'assets/images/ogrodoot/Ogrodoot2.jpg', alt: 'Team Ogrodoot with the rover'},
+      {src: 'assets/images/ogrodoot/Ogrodoot4.jpg', alt: 'Team members at RUET'}
+    ],
     // 'robo-app.jpg': [{ src: 'assets/images/team.jpg', alt: 'Team at the competition' }],
   }
   let photos = []
