@@ -112,12 +112,12 @@ h1{font-size:clamp(34px,8vw,53px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;padding:0;list-style:none}
-.cert{display:block;height:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink);font-weight:600}
-.cert:hover{border-color:var(--teal)}
-.cert img{display:block;width:100%;height:255px;padding:12px;object-fit:contain;background:#dde7ed;cursor:zoom-in}
-.cert span{display:block;padding:16px 20px}
-#industry-projects .cert{display:grid;grid-template-columns:minmax(140px,32%) 1fr;align-items:center}
+.gallery{padding:0 22px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.gallery li+li{border-top:1px solid var(--line)}
+.cert{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:19px 0;color:var(--ink);font-weight:600}
+.cert span{flex:1 1 340px}
+.cert small{margin:0}
+.cert:hover{color:var(--teal)}
 #viewer{width:min(94vw,1080px);max-height:94dvh;border:0;border-radius:14px;padding:14px;color:var(--ink);background:var(--card)}
 #viewer::backdrop{background:#031121e8}
 #viewer img{display:block;width:100%;height:66vh;height:66dvh;object-fit:contain}
@@ -125,4 +125,3 @@ h1{font-size:clamp(34px,8vw,53px)}
 #position{margin-right:auto;color:var(--teal);font:600 15px monospace}
 #caption{text-align:center;font-weight:600;margin:12px 0 0}
 body:has(#viewer[open]){overflow:hidden}
-@media(max-width:600px){#industry-projects .cert{display:block}}

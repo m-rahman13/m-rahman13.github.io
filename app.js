@@ -2,24 +2,36 @@ const nav = document.querySelector('nav')
 const certificates = [...document.querySelectorAll('.cert')]
 const viewer = document.querySelector('#viewer')
 const [previous, next, dismiss] = viewer.querySelectorAll('button')
-let current = 0
-function showCertificate(index) {
-  current = (index + certificates.length) % certificates.length
-  const card = certificates[current]
-  viewer.querySelector('img').src = card.href
-  viewer.querySelector('#caption').textContent = card.textContent
-  viewer.querySelector('#position').textContent = (current + 1) + ' / ' + certificates.length
+// Extra photos are grouped by the filename of each achievement's certificate.
+const extraPhotos = {
+  // 'robo-app.jpg': [{ src: 'assets/images/team.jpg', alt: 'Team at the competition' }],
 }
-certificates.forEach((card, index) => {
+let photos = []
+let achievement = ''
+let current = 0
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length
+  const photo = photos[current]
+  const image = viewer.querySelector('img')
+  image.src = photo.src
+  image.alt = photo.alt
+  viewer.querySelector('#caption').textContent = achievement
+  viewer.querySelector('#position').textContent = (current + 1) + ' / ' + photos.length
+}
+certificates.forEach(card => {
   card.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
     event.preventDefault()
-    showCertificate(index)
+    achievement = card.querySelector('span').textContent
+    const key = card.href.split('/').pop()
+    photos = [{src: card.href, alt: 'Certificate for ' + achievement}, ...(extraPhotos[key] || [])]
+    previous.hidden = next.hidden = photos.length === 1
+    showPhoto(0)
     viewer.showModal()
   })
 })
-previous.onclick = () => showCertificate(current - 1)
-next.onclick = () => showCertificate(current + 1)
+previous.onclick = () => showPhoto(current - 1)
+next.onclick = () => showPhoto(current + 1)
 dismiss.onclick = () => viewer.close()
 viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') previous.click()

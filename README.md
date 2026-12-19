@@ -22,6 +22,8 @@ Open index.html directly or run python -m http.server 8000 from this folder and 
 
 Preview on a phone and desktop. Test keyboard focus, Escape, all project destinations, diagrams, both themes and the CV download. Verify permission to publish each image and video. Merge only after review. For branch-based GitHub Pages hosting use main and the repository root under Settings → Pages. Keep relative URLs for local previews.
 
-## Certificates
+## Achievement galleries
 
-Each .gallery list contains links to JPG scans in assets/certificates. Duplicate a list item and update both the href and src plus the caption. The viewer follows document order across categories. Arrow keys browse and Escape closes it. Without JavaScript links open images directly. Mask identifiers before rendering scans. The rover certificate documents participation only.
+Each .cert link in index.html opens a separate gallery. The href points to its first image. For additional photos, put the files under assets/images/ and edit extraPhotos in app.js. Use the certificate filename as the key and add one {src, alt} entry per image, separated by commas. See the commented example. Arrows appear automatically when a gallery has multiple images. Escape closes it. Without JavaScript the first image opens directly.
+
+Mask identifiers before upload. The rover certificate confirms participation only.
