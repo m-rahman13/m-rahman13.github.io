@@ -7,15 +7,39 @@
 <a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#awards">Awards</a></nav>
 <button id="mode" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Navigation">☰</button></div></header>
 <main>
-<!-- About Me. Optional portrait placeholder: assets/images/profile.jpg --><section id="about" aria-label="About me"><div class="hero"><div>
-<div class="label"><i></i>ROS 2 &nbsp;/&nbsp; Autonomous systems</div>
-<h1>Md Mukidur<br>Rahman<span>.</span></h1>
-<strong>Master’s Researcher in IT Convergence Engineering</strong>
-<p>Kumoh National Institute of Technology · South Korea</p>
-<p>I study how drones navigate around people and work together to explore unfamiliar environments. My work at WENS Lab combines perception, motion planning and ROS 2.</p>
-<div class="actions"><a href="#ms-projects">Explore projects &nbsp; ↓</a><a href="CV.html" download="Mukidur-Rahman-CV.html">⇩ &nbsp; Download CV</a></div>
-<div class="contact"><a href="mailto:mukidur.rahman13@gmail.com">mukidur.rahman13@gmail.com</a> <a href="https://github.com/m-rahman13">GitHub ↗</a></div>
-</div><img src="uav.svg" alt="Quadrotor schematic with body coordinate axes and planned flight path"></div></section>
+<section id="about" aria-label="About me">
+<div class="sky">
+<canvas aria-hidden="true"></canvas>
+<svg aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice">
+<defs>
+<g id="quad" stroke="#adfff3" stroke-width="3" fill="#102e44">
+<path d="M-34-23L34 23M-34 23L34-23" stroke-width="6"/>
+<circle cx="-34" cy="-23" r="16"/><circle cx="34" cy="-23" r="16"/>
+<circle cx="-34" cy="23" r="16"/><circle cx="34" cy="23" r="16"/>
+<path d="M0-17L14 13 0 8-14 13Z" fill="#56f3cf"/>
+</g></defs>
+<path id="route" d="M-5 301Q133 294 197 151T453 80C704 151 879 -37 1128 76S1290 280 1450 220" stroke="#64eada" stroke-width="2" fill="none" stroke-dasharray="7 8"/>
+<use href="#quad" transform="translate(197 151) rotate(28)"/>
+<use href="#quad" transform="translate(1128 76) rotate(117) scale(.51)"/>
+<g fill="#78ffdc"><circle cx="453" cy="80" r="5"/><circle cx="1320" cy="218" r="5"/></g>
+</svg>
+<h1>Md Mukidur Rahman</h1>
+<p>Aerial Robotics <span>/</span> Autonomous Navigation <span>/</span> ROS&nbsp;2</p>
+</div>
+<div class="hero">
+<div class="profile" role="group" aria-label="Contact and CV">
+<!-- Replace this illustration with assets/images/profile.jpg when ready. -->
+<img src="uav.svg" alt="Quadrotor schematic with body coordinate axes and planned flight path">
+<div class="contact"><a href="mailto:mukidur.rahman13@gmail.com">Email ↗</a><a href="https://github.com/m-rahman13">GitHub ↗</a><a href="CV.html" download="Mukidur-Rahman-CV.html">Download CV ↓</a></div>
+</div>
+<div>
+<div class="label"><i></i>WENS Lab · South Korea</div>
+<h2>About me</h2>
+<p>I’m Md Mukidur Rahman, a master’s researcher in IT Convergence Engineering at Kumoh National Institute of Technology.</p>
+<p>How can a drone change course when a pedestrian crosses its path? How can several drones explore an unfamiliar area together? At WENS Lab, I work on these questions using ROS 2, LiDAR and camera-based perception.</p>
+<p>I studied mechatronics at RUET and worked in electronics manufacturing at Samsung–Fair Electronics, Vivo Mobile Bangladesh and Walton Digi-Tech Industries.</p>
+<div class="shortcuts"><a href="#focus">Research ↘</a><a href="#ms-projects">Projects ↘</a><a href="#awards">Achievements ↘</a></div>
+</div></div></section>
 <section id="focus">
 <h2 class="section-title">Research Interests</h2>
 <div class="grid">
