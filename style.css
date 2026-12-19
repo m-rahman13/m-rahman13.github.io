@@ -59,9 +59,6 @@ h3{font-size:21px;margin:0 0 12px}
 .card,.skill-box,.logo-list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin:0;list-style:none}
 .card{transition:transform .25s}
 .card:hover{transform:translateY(-4px)}
-#focus .card:before{display:block;content:"◎";color:var(--teal);font-size:38px;margin-bottom:14px}
-#focus .card:nth-child(2):before{content:"⠿"}
-#focus .card:last-child:before{content:"⌖"}
 .tags{gap:6px}
 .tag{padding:4px 9px;background:var(--bg);color:var(--teal);border-radius:5px}
 .card details,small,.item-desc{display:block;margin-top:14px}
@@ -172,3 +169,10 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 .medal{background:radial-gradient(circle,#23445a,#0b1a2e);border:1px solid #314756}
 @media(max-width:1060px){.showcase{width:90%;grid-template-columns:repeat(2,minmax(0,1fr))}.showcase h2{font-size:clamp(20px,3.4vw,30px)}}
 @media(max-width:560px){.showcase{grid-template-columns:1fr;gap:36px}.showcase h2{font-size:26px}.cta a{flex:1 1 100%;text-align:center}}
+
+.interests{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 20px}
+.interests figure{margin:0;text-align:center}
+.interests svg{display:block;width:100%;max-width:190px;margin:auto;background:#edf3f5}
+.interests figcaption{font:500 20px/1.35 Oswald,sans-serif;color:var(--ink);margin-top:14px;text-wrap:balance}
+@media(max-width:1000px){.interests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){.interests{grid-template-columns:repeat(2,minmax(0,1fr))}.interests figcaption{font-size:17px}}
