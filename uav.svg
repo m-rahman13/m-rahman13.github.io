@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480" fill="none" stroke="#71e8df" stroke-width="1.4">
+<defs>
+<g id="motor">
+<path fill="#114159" d="M-16 0v30q16 13 32 0V0Z"/>
+<ellipse rx="16" ry="8" fill="#196079"/>
+<path d="M-15 9q15 10 30 0m-30 5q15 10 30 0m-30 5q15 10 30 0"/>
+<g transform="scale(1 .48)">
+<circle r="86" fill="#37ede9" fill-opacity=".06"/><circle r="80" stroke-dasharray="3 6"/>
+<path transform="rotate(27)" fill="#2c8998" d="M0 0Q-23-19-74-5Q-82 7-4 4L0 0Q23 19 74 5Q82-7 4-4Z"/>
+<circle r="8" fill="#cff"/>
+</g></g></defs>
+<g opacity=".47" stroke-width=".8"><circle cx="290" cy="240" r="210" stroke-dasharray="2 6"/><circle cx="290" cy="240" r="185"/><path d="M290 5v467M10 240h555" stroke-dasharray="10 7"/></g>
+<path stroke-dasharray="7 6" d="M24 399Q174 460 267 300T509 64"/><circle cx="24" cy="399" r="5"/><circle cx="509" cy="64" r="6" fill="#53eada"/>
+<g fill="#0b273f" stroke-linejoin="round">
+<path stroke-width="5" d="M240 262l-18 65 25 13m93-78 18 65-25 13"/>
+<path d="M121 197l14-10 158 39 138-101 15 9v13L321 249l134 39v14l-17 8-148-45-140 98-13-6v-13l126-97-142-37Z"/>
+<path d="M121 197l169 50 156-113M137 344l153-106 165 50"/>
+<path fill="#10415c" d="M220 229l54-44 79 20 9 35-46 46-78-20Z"/>
+<path d="M220 229l73 21 60-45m-60 45 23 36m-78-20 61 16 59-54"/>
+<path fill="#17546b" d="M239 224l35-30 58 14-41 32Z"/>
+<path d="M264 219l46-9-21 20-1-11Z" fill="#60f5d4"/>
+<rect x="264" y="278" width="45" height="31" rx="8"/><circle cx="285" cy="294" r="12"/><circle cx="285" cy="294" r="7" fill="#168296"/>
+</g>
+<use href="#motor" x="125" y="162"/><use href="#motor" x="441" y="102"/><use href="#motor" x="450" y="260"/><use href="#motor" x="142" y="316"/>
+<path d="M286 190V86l-4 9m4-9 4 9M348 256l60 93h80M222 214l-78 28H56"/>
+<g stroke="none" fill="#8cf4df" font-family="monospace" font-size="13"><text x="277" y="76">+Z</text><text x="56" y="259">base_link</text><text x="412" y="366">camera_link</text><text x="350" y="448">/uav_01/odom</text><text x="18" y="48">+  FIG. 01</text></g>
+</svg>
