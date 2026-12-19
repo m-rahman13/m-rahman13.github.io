@@ -27,3 +27,7 @@ Preview on a phone and desktop. Test keyboard focus, Escape, all project destina
 Each .cert link in index.html opens a separate gallery. The href points to its first image. For additional photos, put the files under assets/images/ and edit extraPhotos in app.js. Use the certificate filename as the key and add one {src, alt} entry per image, separated by commas. See the commented example. Arrows appear automatically when a gallery has multiple images. Escape closes it. Without JavaScript the first image opens directly.
 
 Mask identifiers before upload. The rover certificate confirms participation only.
+
+## Page map
+
+About lives in index.html. Each module has its own file, named after the menu destination. projects.html links to bs-projects.html, ms-projects.html and industry-projects.html. experience.html combines research and professional roles. Edit the corresponding page directly. The static header is repeated in each page for navigation without a server. Keep the current page marker when adjusting links. The old section bookmarks are handled by app.js. Shared styling and interactions live in style.css and app.js.

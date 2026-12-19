@@ -1,138 +1,143 @@
+// Preserve bookmarks from the original single-page site.
+const legacyPages = {'focus': 'focus.html', 'ms-projects': 'ms-projects.html', 'bs-projects': 'bs-projects.html', 'industry-projects': 'industry-projects.html', 'publications': 'publications.html', 'research-exp': 'experience.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'skills': 'skills.html', 'awards': 'awards.html', 'projects': 'projects.html'}
+function followBookmark() {
+  const key = location.hash.slice(1)
+  if (Object.hasOwn(legacyPages, key)) location.replace(legacyPages[key])
+}
+if (document.querySelector('#about')) {
+  followBookmark()
+  window.addEventListener('hashchange', followBookmark)
+}
 const nav = document.querySelector('nav')
-const certificates = [...document.querySelectorAll('.cert')]
-const viewer = document.querySelector('#viewer')
-const [previous, next, dismiss] = viewer.querySelectorAll('button')
-// Extra photos are grouped by the filename of each achievement's certificate.
-const extraPhotos = {
-  // 'robo-app.jpg': [{ src: 'assets/images/team.jpg', alt: 'Team at the competition' }],
-}
-let photos = []
-let achievement = ''
-let current = 0
-function showPhoto(index) {
-  current = (index + photos.length) % photos.length
-  const photo = photos[current]
-  const image = viewer.querySelector('img')
-  image.src = photo.src
-  image.alt = photo.alt
-  viewer.querySelector('#caption').textContent = achievement
-  viewer.querySelector('#position').textContent = (current + 1) + ' / ' + photos.length
-}
-certificates.forEach(card => {
-  card.addEventListener('click', event => {
-    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
-    event.preventDefault()
-    achievement = card.querySelector('span').textContent
-    const key = card.href.split('/').pop()
-    photos = [{src: card.href, alt: 'Certificate for ' + achievement}, ...(extraPhotos[key] || [])]
-    previous.hidden = next.hidden = photos.length === 1
-    showPhoto(0)
-    viewer.showModal()
+if (document.querySelector("#viewer")) {
+  const certificates = [...document.querySelectorAll('.cert')]
+  const viewer = document.querySelector('#viewer')
+  const [previous, next, dismiss] = viewer.querySelectorAll('button')
+  // Extra photos are grouped by the filename of each achievement's certificate.
+  const extraPhotos = {
+    // 'robo-app.jpg': [{ src: 'assets/images/team.jpg', alt: 'Team at the competition' }],
+  }
+  let photos = []
+  let achievement = ''
+  let current = 0
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length
+    const photo = photos[current]
+    const image = viewer.querySelector('img')
+    image.src = photo.src
+    image.alt = photo.alt
+    viewer.querySelector('#caption').textContent = achievement
+    viewer.querySelector('#position').textContent = (current + 1) + ' / ' + photos.length
+  }
+  certificates.forEach(card => {
+    card.addEventListener('click', event => {
+      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      achievement = card.querySelector('span').textContent
+      const key = card.href.split('/').pop()
+      photos = [{src: card.href, alt: 'Certificate for ' + achievement}, ...(extraPhotos[key] || [])]
+      previous.hidden = next.hidden = photos.length === 1
+      showPhoto(0)
+      viewer.showModal()
+    })
   })
-})
-previous.onclick = () => showPhoto(current - 1)
-next.onclick = () => showPhoto(current + 1)
-dismiss.onclick = () => viewer.close()
-viewer.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') previous.click()
-  if (event.key === 'ArrowRight') next.click()
-})
-viewer.onclick = event => {
-  if (event.target === viewer) viewer.close()
+  previous.onclick = () => showPhoto(current - 1)
+  next.onclick = () => showPhoto(current + 1)
+  dismiss.onclick = () => viewer.close()
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') previous.click()
+    if (event.key === 'ArrowRight') next.click()
+  })
+  viewer.onclick = event => {
+    if (event.target === viewer) viewer.close()
+  }
 }
-// Illustrative terrain contours, independent of any flight logs.
-const map = document.querySelector('.sky canvas')
-function paintTerrain() {
-  const ctx = map.getContext('2d')
-  const w = map.clientWidth, h = map.clientHeight
-  const ratio = Math.min(devicePixelRatio, 2)
-  map.width = w * ratio
-  map.height = h * ratio
-  ctx.scale(ratio, ratio)
-  ctx.fillStyle = '#8bc9df55'
-  for (let x = 8; x < w; x += 23)
-    for (let y = 8; y < h; y += 23) ctx.fillRect(x, y, 1, 1)
-  for (let row = 0; row < 55; row++) {
-    ctx.beginPath()
-    for (let x = 0; x <= w + 4; x += 4) {
-      const u = x / w, t = row / 54
-      const peak = Math.exp(-((u - 0.12 - t * 0.2) ** 2) * 55)
-        + Math.exp(-((u - 0.94 + t * 0.12) ** 2) * 60)
-      const ripple = Math.sin(u * 22 + t * 8) + 0.4 * Math.cos(u * 47 - t * 11)
-      ctx.lineTo(x, h * (0.85 + t * 0.42 - peak * (0.32 - t * 0.15) + ripple * 0.035))
+
+if (document.querySelector(".sky")) {
+  // Illustrative terrain contours, independent of any flight logs.
+  const map = document.querySelector('.sky canvas')
+  function paintTerrain() {
+    const ctx = map.getContext('2d')
+    const w = map.clientWidth, h = map.clientHeight
+    const ratio = Math.min(devicePixelRatio, 2)
+    map.width = w * ratio
+    map.height = h * ratio
+    ctx.scale(ratio, ratio)
+    ctx.fillStyle = '#8bc9df55'
+    for (let x = 8; x < w; x += 23)
+      for (let y = 8; y < h; y += 23) ctx.fillRect(x, y, 1, 1)
+    for (let row = 0; row < 55; row++) {
+      ctx.beginPath()
+      for (let x = 0; x <= w + 4; x += 4) {
+        const u = x / w, t = row / 54
+        const peak = Math.exp(-((u - 0.12 - t * 0.2) ** 2) * 55)
+          + Math.exp(-((u - 0.94 + t * 0.12) ** 2) * 60)
+        const ripple = Math.sin(u * 22 + t * 8) + 0.4 * Math.cos(u * 47 - t * 11)
+        ctx.lineTo(x, h * (0.85 + t * 0.42 - peak * (0.32 - t * 0.15) + ripple * 0.035))
+      }
+      ctx.strokeStyle = row % 5 ? '#45cbb848' : '#69efe098'
+      ctx.stroke()
     }
-    ctx.strokeStyle = row % 5 ? '#45cbb848' : '#69efe098'
-    ctx.stroke()
   }
-}
-paintTerrain()
-window.addEventListener('resize', paintTerrain)
+  paintTerrain()
+  window.addEventListener('resize', paintTerrain)
 
-const motion = document.querySelector('#motion')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const aircraft = document.querySelector('#aircraft')
-const rover = document.querySelector('#rover')
-const route = document.querySelector('#route')
-const trail = document.querySelector('#trail')
-let elapsed = 0, lastTime = 0, frame, running
-let flightLength, groundLength, scale
-function moveVehicles() {
-  // Follow each curve, turning at the ends.
-  function place(vehicle, path, length, period, start, air) {
-    const phase = 2 * Math.PI * (elapsed / period + start)
-    const distance = length * (.5 - .46 * Math.cos(phase))
-    const point = path.getPointAtLength(distance)
-    const ahead = path.getPointAtLength(distance + 1)
-    const slope = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI
-    const heading = Math.sin(phase) > 0 ? 1 : -1
-    const zoom = scale * (air ? .72 : 1)
-    const angle = slope + (air ? 90 * Math.tanh(6 * Math.sin(phase)) : 0)
-    vehicle.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle}) scale(${air ? zoom : zoom * heading} ${zoom})`)
+  const motion = document.querySelector('#motion')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const aircraft = document.querySelector('#aircraft')
+  const rover = document.querySelector('#rover')
+  const route = document.querySelector('#route')
+  const trail = document.querySelector('#trail')
+  let elapsed = 0, lastTime = 0, frame, running
+  let flightLength, groundLength, scale
+  function moveVehicles() {
+    // Follow each curve, turning at the ends.
+    function place(vehicle, path, length, period, start, air) {
+      const phase = 2 * Math.PI * (elapsed / period + start)
+      const distance = length * (.5 - .46 * Math.cos(phase))
+      const point = path.getPointAtLength(distance)
+      const ahead = path.getPointAtLength(distance + 1)
+      const slope = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI
+      const heading = Math.sin(phase) > 0 ? 1 : -1
+      const zoom = scale * (air ? .72 : 1)
+      const angle = slope + (air ? 90 * Math.tanh(6 * Math.sin(phase)) : 0)
+      vehicle.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle}) scale(${air ? zoom : zoom * heading} ${zoom})`)
+    }
+    place(aircraft, route, flightLength, 26000, .12, true)
+    place(rover, trail, groundLength, 42000, .64, false)
   }
-  place(aircraft, route, flightLength, 26000, .12, true)
-  place(rover, trail, groundLength, 42000, .64, false)
-}
-function layoutScene() {
-  const w = map.clientWidth, h = map.clientHeight
-  scale = Math.min(1, h / 390, w / 650 + .2)
-  route.setAttribute('d', `M24 ${h*.19} Q${w*.22} ${h*.07} ${w*.5} ${h*.16} T${w-24} ${h*.14}`)
-  trail.setAttribute('d', `M20 ${h*.92} Q${w*.25} ${h*.84} ${w*.5} ${h*.92} T${w-78} ${h*.89}`)
-  flightLength = route.getTotalLength()
-  groundLength = trail.getTotalLength()
-  moveVehicles()
-}
-function animate(time) {
-  if (lastTime) elapsed += Math.min(64, time - lastTime)
-  lastTime = time
-  moveVehicles()
-  frame = requestAnimationFrame(animate)
-}
-function setMotion(active) {
-  running = active
-  cancelAnimationFrame(frame)
-  lastTime = 0
-  if (active) frame = requestAnimationFrame(animate)
-  motion.textContent = active ? 'Ⅱ' : '▶'
-  motion.title = active ? 'Pause animation' : 'Play animation'
-  motion.setAttribute('aria-label', motion.title)
-}
-layoutScene()
-window.addEventListener('resize', layoutScene)
-motion.onclick = () => setMotion(!running)
-reduced.onchange = () => setMotion(!reduced.matches)
-setMotion(!reduced.matches)
+  function layoutScene() {
+    const w = map.clientWidth, h = map.clientHeight
+    scale = Math.min(1, h / 390, w / 650 + .2)
+    route.setAttribute('d', `M24 ${h*.19} Q${w*.22} ${h*.07} ${w*.5} ${h*.16} T${w-24} ${h*.14}`)
+    trail.setAttribute('d', `M20 ${h*.92} Q${w*.25} ${h*.84} ${w*.5} ${h*.92} T${w-78} ${h*.89}`)
+    flightLength = route.getTotalLength()
+    groundLength = trail.getTotalLength()
+    moveVehicles()
+  }
+  function animate(time) {
+    if (lastTime) elapsed += Math.min(64, time - lastTime)
+    lastTime = time
+    moveVehicles()
+    frame = requestAnimationFrame(animate)
+  }
+  function setMotion(active) {
+    running = active
+    cancelAnimationFrame(frame)
+    lastTime = 0
+    if (active) frame = requestAnimationFrame(animate)
+    motion.textContent = active ? 'Ⅱ' : '▶'
+    motion.title = active ? 'Pause animation' : 'Play animation'
+    motion.setAttribute('aria-label', motion.title)
+  }
+  layoutScene()
+  window.addEventListener('resize', layoutScene)
+  motion.onclick = () => setMotion(!running)
+  reduced.onchange = () => setMotion(!reduced.matches)
+  setMotion(!reduced.matches)
 
-const sections = [...document.querySelectorAll('main section')]
-function highlightSection() {
-  const current = sections.filter(s => s.getBoundingClientRect().top <= 125).pop()
-  const id = current?.id === 'research-exp' ? 'experience' : current?.id
-  nav.querySelectorAll('a').forEach(link => {
-    if (link.hash === '#' + id) link.setAttribute('aria-current', 'location')
-    else link.removeAttribute('aria-current')
-  })
 }
-window.addEventListener('scroll', highlightSection, { passive: true })
-highlightSection()
+
 const menu = document.querySelector('#menu')
 const mode = document.querySelector('#mode')
 const projects = nav.querySelector('details')
