@@ -64,29 +64,15 @@ h3{font-size:21px;margin:0 0 12px}
 #ramp .tag{
   display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
   margin:4px 0;padding:3px 8px;border-radius:20px;white-space:nowrap;
-  font:700 12px/1.4 var(--sans);letter-spacing:0;color:#382200;
-  border:1px solid #cb8a12;box-shadow:0 2px 12px #ebad3040;
-  background:linear-gradient(110deg,transparent 38%,#fffde5 50%,transparent 62%) 150% 0/300% 100% no-repeat,
-             linear-gradient(120deg,#efb539,#ffeba0 45%,#ffce57 85%,#ffe698);
+  font:700 12px/1.4 var(--sans);letter-spacing:0;color:#443823;
+  border:1px solid #c2af81;background:#e4d6b4;
 }
 #ramp .tag::before,#ramp .tag::after{
-  content:"";width:11px;height:11px;background:#835000;
+  content:"";width:11px;height:11px;background:#806b40;
   clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
 }
 #ramp .tag::after{width:9px;height:9px}
-@media(prefers-reduced-motion:no-preference){
-  #ramp .tag{animation:gold-sweep 4s ease-in-out infinite}
-  #ramp .tag::before,#ramp .tag::after{animation:glint 4s ease-in-out infinite}
-  #ramp .tag::after{animation-delay:.75s}
-}
-@keyframes gold-sweep{
-  0%{background-position:110% 0,0 0}
-  55%,100%{background-position:-10% 0,0 0}
-}
-@keyframes glint{
-  0%,40%,100%{transform:scale(.8)}
-  17%{transform:scale(1.3) rotate(90deg);background:#fff}
-}
+
 .card details,small,.item-desc{display:block;margin-top:14px}
 .diagram{background:white;width:100%;height:190px;object-fit:contain;border-radius:8px;margin-bottom:14px}
 details .diagram{height:auto;max-height:390px}
