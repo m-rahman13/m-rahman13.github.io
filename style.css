@@ -145,3 +145,13 @@ body:has(#viewer[open]){overflow:hidden}
 button{font-family:inherit}
 .item-date,.meta{font:500 14px/1.6 var(--mono)}
 nav a,nav summary{white-space:nowrap}
+
+.academic{width:min(1160px,90%);margin:36px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.academic h3 a{color:var(--teal)}
+.academic ul{margin:0;padding:0;list-style:none}
+.academic li{display:flex;align-items:flex-start;gap:16px;padding:18px 0}
+.academic li+li{border-top:1px solid var(--line)}
+.academic img{width:56px;height:56px;object-fit:contain;background:white;padding:4px;border-radius:8px}
+.academic strong{display:block;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.academic small{margin-top:5px}
+@media(max-width:850px){.academic{grid-template-columns:1fr;gap:20px}}
