@@ -262,6 +262,8 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 
 .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .roles article{border-top:1px solid var(--line);padding-top:20px}
+.roles article>a:first-child{display:block;padding:0}
+.roles article>a:first-child img{aspect-ratio:3/2;object-fit:contain}
 .roles img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:18px;cursor:zoom-in}
 .roles span{font:600 16px/1.5 var(--mono);color:var(--teal)}
 .roles h3{font:450 26px/1.25 Oswald,sans-serif;margin:6px 0}
