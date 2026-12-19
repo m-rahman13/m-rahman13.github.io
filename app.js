@@ -1,5 +1,5 @@
 // Preserve bookmarks from the original single-page site.
-const legacyPages = {'focus': 'publications.html#focus', 'ms-projects': 'ms-projects.html', 'bs-projects': 'bs-projects.html', 'industry-projects': 'industry-projects.html', 'publications': 'publications.html#publications', 'research-exp': 'publications.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'skills': 'skills.html', 'awards': 'awards.html', 'projects': 'projects.html'}
+const legacyPages = {'focus': 'publications.html#focus', 'ms-projects': 'projects.html#ms-projects', 'bs-projects': 'projects.html#bs-projects', 'industry-projects': 'projects.html#industry-projects', 'publications': 'publications.html#publications', 'research-exp': 'publications.html#research-exp', 'experience': 'experience.html', 'education': 'education.html', 'skills': 'skills.html', 'awards': 'awards.html', 'projects': 'projects.html'}
 function followBookmark() {
   const key = location.hash.slice(1)
   if (Object.hasOwn(legacyPages, key)) location.replace(legacyPages[key])
@@ -143,21 +143,6 @@ if (document.querySelector(".sky")) {
 
 const menu = document.querySelector('#menu')
 const mode = document.querySelector('#mode')
-const projects = nav.querySelector('details')
-let hoverOpened = false
-projects.onpointerenter = e => {
-  if (e.pointerType === 'mouse' && innerWidth > 768 && !projects.open) {
-    projects.open = hoverOpened = true
-  }
-}
-projects.querySelector('summary').onclick = e => {
-  if (hoverOpened && e.detail) e.preventDefault()
-  hoverOpened = false
-}
-projects.onpointerleave = () => {
-  if (hoverOpened && !projects.matches(':focus-within')) projects.open = false
-  hoverOpened = false
-}
 function theme(dark) {
   document.documentElement.classList.toggle('dark', dark)
   mode.setAttribute('aria-pressed', String(dark))
@@ -171,22 +156,17 @@ mode.onclick = () => {
 function toggle(open) {
   nav.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
-  if (!open) projects.open = false
 }
 menu.onclick = () => {
   toggle(!nav.classList.contains('open'))
   if (nav.classList.contains('open')) nav.querySelector('a').focus()
 }
 document.addEventListener('click', e => {
-  if (!projects.contains(e.target)) projects.open = false
   if (e.target.closest('a') || !e.target.closest('header')) toggle(false)
 })
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return
-  if (projects.open) {
-    projects.open = false
-    projects.querySelector('summary').focus()
-  } else if (nav.classList.contains('open')) {
+  if (nav.classList.contains('open')) {
     toggle(false)
     menu.focus()
   }
