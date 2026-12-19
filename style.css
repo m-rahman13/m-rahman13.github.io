@@ -172,7 +172,7 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 
 .interests{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 20px}
 .interests figure{margin:0;text-align:center}
-.interests svg{display:block;width:100%;max-width:190px;margin:auto;background:#edf3f5}
+.interests svg{display:block;width:100%;max-width:166px;margin:auto;background:#edf6f8;border-radius:18px;padding:5%}
 .interests figcaption{font:500 20px/1.35 Oswald,sans-serif;color:var(--ink);margin-top:14px;text-wrap:balance}
 @media(max-width:1000px){.interests{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:580px){.interests{grid-template-columns:repeat(2,minmax(0,1fr))}.interests figcaption{font-size:17px}}
