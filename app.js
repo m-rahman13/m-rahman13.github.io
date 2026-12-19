@@ -29,7 +29,7 @@ if (document.querySelector("#viewer")) {
     const image = viewer.querySelector('img')
     image.src = photo.src
     image.alt = photo.alt
-    viewer.querySelector('#caption').textContent = achievement
+    viewer.querySelector('#caption').textContent = achievement || photo.alt
     viewer.querySelector('#position').textContent = (current + 1) + ' / ' + photos.length
   }
   certificates.forEach(card => {
@@ -41,6 +41,18 @@ if (document.querySelector("#viewer")) {
       photos = [{src: card.href, alt: 'Certificate for ' + achievement}, ...(extraPhotos[key] || [])]
       previous.hidden = next.hidden = photos.length === 1
       showPhoto(0)
+      viewer.showModal()
+    })
+  })
+  const roverLinks = [...document.querySelectorAll('.rover-photos a')]
+  roverLinks.forEach((link, index) => {
+    link.addEventListener('click', event => {
+      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      photos = roverLinks.map(a => ({src: a.href, alt: a.querySelector('img').alt}))
+      achievement = ''
+      previous.hidden = next.hidden = false
+      showPhoto(index)
       viewer.showModal()
     })
   })
