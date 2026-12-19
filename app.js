@@ -1,4 +1,33 @@
 const nav = document.querySelector('nav')
+const certificates = [...document.querySelectorAll('.cert')]
+const viewer = document.querySelector('#viewer')
+const [previous, next, dismiss] = viewer.querySelectorAll('button')
+let current = 0
+function showCertificate(index) {
+  current = (index + certificates.length) % certificates.length
+  const card = certificates[current]
+  viewer.querySelector('img').src = card.href
+  viewer.querySelector('#caption').textContent = card.textContent
+  viewer.querySelector('#position').textContent = (current + 1) + ' / ' + certificates.length
+}
+certificates.forEach((card, index) => {
+  card.addEventListener('click', event => {
+    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    showCertificate(index)
+    viewer.showModal()
+  })
+})
+previous.onclick = () => showCertificate(current - 1)
+next.onclick = () => showCertificate(current + 1)
+dismiss.onclick = () => viewer.close()
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') previous.click()
+  if (event.key === 'ArrowRight') next.click()
+})
+viewer.onclick = event => {
+  if (event.target === viewer) viewer.close()
+}
 // Illustrative terrain contours, independent of any flight logs.
 const map = document.querySelector('.sky canvas')
 function paintTerrain() {

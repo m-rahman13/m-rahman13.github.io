@@ -24,4 +24,4 @@ Preview on a phone and desktop. Test keyboard focus, Escape, all project destina
 
 ## Certificates
 
-Click an achievement in Awards or the industrial training entry under Industry to open its PDF in a new tab. Store public copies in assets/certificates and duplicate an existing .cert link for new entries. Check scans for identifiers before upload. The training and class representative copies mask student roll numbers. The rover PDF documents participation only.
+Each .gallery list contains links to JPG scans in assets/certificates. Duplicate a list item and update both the href and src plus the caption. The viewer follows document order across categories. Arrow keys browse and Escape closes it. Without JavaScript links open images directly. Mask identifiers before rendering scans. The rover certificate documents participation only.
