@@ -238,4 +238,24 @@ main:has(#about){background:radial-gradient(ellipse at 80% 40%,#0c2332,transpare
 @media(min-width:769px) and (max-width:1180px){nav{font-size:14px;gap:4px}nav a{padding:7px 5px}}
 @media(min-width:769px) and (max-width:850px){nav{font-size:13px;gap:2px}}
 .showcase a:last-child h2{font-size:clamp(18px,1.85vw,26px)}
-@media(max-width:850px){.showcase a:last-child h2{font-size:20px}}
+#awards h2,#certifications h2{font:500 clamp(30px,3vw,42px)/1.25 Oswald,sans-serif;text-transform:uppercase}
+.honor{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.honor .year{font:500 20px/1.5 var(--mono);color:var(--teal)}
+.honor h3{font:450 26px/1.25 Oswald,sans-serif;letter-spacing:0;margin:0 0 10px}
+.honor p{margin:0 0 10px}
+.honor a{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.honor-media{grid-template-columns:140px 1fr 33%;align-items:center}
+.honor img{display:block;width:100%;max-height:215px;object-fit:contain;background:white;border-radius:8px}
+.honor img.team{object-fit:cover}
+#certifications .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:none;border:0;padding:0}
+#certifications .gallery li{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex}
+#certifications .cert{padding:18px;align-content:space-between}
+@media(max-width:850px){.honor,.honor-media{grid-template-columns:1fr;gap:12px}.honor img{max-height:300px;object-fit:contain}.honor img.team{background:none}#certifications .gallery{grid-template-columns:1fr}.showcase a:last-child h2{font-size:20px}}
+
+.proof{display:flex;gap:14px;align-items:flex-start;justify-content:center}
+.proof .cert,#certifications .cert{display:block;cursor:zoom-in;text-align:center;min-width:0}
+.proof .cert{padding:0;text-decoration:none;font-size:14px}
+.proof img,#certifications .cert img{display:block;object-fit:contain;width:100%;height:clamp(150px,17vw,225px);margin-bottom:10px}
+.proof img{background:transparent}
+#certifications .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.proof .cert:hover span,#certifications .cert:hover span{text-decoration:underline}
