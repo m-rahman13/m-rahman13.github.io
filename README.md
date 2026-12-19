@@ -9,7 +9,7 @@ Open index.html directly or run python -m http.server 8000 from this folder and 
 - Replace each Video placeholder element with a video like the example below once the files exist. Add a text description of the demonstration and captions for speech or audio cues. Store conference photos under assets/images/conferences and link them from the relevant paper.
 - Duplicate a logo-item in the appropriate publication or experience list. Keep submitted, accepted and published statuses distinct. Check dates and statuses before merging. Institution logos live in logos/. Only add verified external profile and publication URLs.
 - CV.html is a self-contained printable copy made from the supplied draft. Update it separately when the page changes. To use an official PDF, add it to assets and change both CV links and the download filename.
-- The banner uses an illustrative canvas terrain in app.js and inline SVG aircraft in index.html. Edit style.css for colors and layout. app.js handles menus and saves theme preferences locally.
+- The banner uses an illustrative canvas terrain in app.js and animated SVG aircraft and ground vehicle in index.html. Edit style.css for colors and layout. app.js handles menus and saves theme preferences locally.
 
 ~~~html
 <video controls playsinline preload="metadata" width="100%" aria-label="UAV obstacle avoidance">

@@ -3,14 +3,14 @@
 <body><a class="skip" href="#about">Skip to content</a>
 <header><div class="bar"><a class="brand" href="#about"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/><circle cx="5" cy="15" r="4" fill="currentColor"/><circle cx="5" cy="25" r="4" fill="currentColor"/><circle cx="15" cy="5" r="4" fill="currentColor"/><circle cx="15" cy="15" r="4" fill="currentColor"/><circle cx="15" cy="25" r="4" fill="currentColor"/><circle cx="25" cy="5" r="4" fill="currentColor"/><circle cx="25" cy="15" r="4" fill="currentColor"/><circle cx="25" cy="25" r="4" fill="currentColor"/></svg>M. Rahman</a>
 <nav id="links"><a href="#about">About</a><a href="#focus">Focus</a>
-<details><summary>Projects</summary><div><a href="#ms-projects">MS Projects</a><a href="#bs-projects">BS Projects</a><a href="#industry-projects">Industry</a></div></details>
+<details><summary>Projects</summary><div><a href="#bs-projects">Undergraduate Project</a><a href="#ms-projects">Masters Project</a><a href="#industry-projects">Industrial Projects</a></div></details>
 <a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#awards">Awards</a></nav>
 <button id="mode" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Navigation">☰</button></div></header>
 <main>
 <section id="about" aria-label="About me">
 <div class="sky">
 <canvas aria-hidden="true"></canvas>
-<svg aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice">
+<svg aria-hidden="true" id="scene">
 <defs>
 <g id="quad" stroke="#adfff3" stroke-width="3" fill="#102e44">
 <path d="M-34-23L34 23M-34 23L34-23" stroke-width="6"/>
@@ -18,13 +18,20 @@
 <circle cx="-34" cy="23" r="16"/><circle cx="34" cy="23" r="16"/>
 <path d="M0-17L14 13 0 8-14 13Z" fill="#56f3cf"/>
 </g></defs>
-<path id="route" d="M-5 301Q133 294 197 151T453 80C704 151 879 -37 1128 76S1290 280 1450 220" stroke="#64eada" stroke-width="2" fill="none" stroke-dasharray="7 8"/>
-<use href="#quad" transform="translate(197 151) rotate(28)"/>
-<use href="#quad" transform="translate(1128 76) rotate(117) scale(.51)"/>
-<g fill="#78ffdc"><circle cx="453" cy="80" r="5"/><circle cx="1320" cy="218" r="5"/></g>
+<path id="route" stroke="#64eada" stroke-width="1.6" fill="none" stroke-dasharray="6 7"/>
+<use id="aircraft" href="#quad"/>
+<path id="trail" stroke="#88dfcd" stroke-width="2" fill="none"/>
+<g id="rover" stroke="#b4fff4" stroke-width="2" fill="#10354b">
+<path d="M-35-15L-30-30H19L36-20V-10H-35Z"/>
+<path d="M-14-30V-44M-22-44H-6V-50H-22Z M12-30V-39H21V-32H12" fill="#59dfca"/>
+<path d="M-26-23H-7M-26-19H-7M21-22H29" stroke="#59dfca"/>
+<g fill="#071b32"><circle cx="-23" cy="-10" r="10"/><circle cy="-10" r="10"/><circle cx="23" cy="-10" r="10"/></g>
+<path d="M-27-10h8M-4-10h8M19-10h8" stroke-width="5" stroke-linecap="round"/>
+</g>
 </svg>
+<button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
 <h1>Md Mukidur Rahman</h1>
-<p>Aerial Robotics <span>/</span> Autonomous Navigation <span>/</span> ROS&nbsp;2</p>
+<p>Aerial Robotics <span>/</span> Ground Vehicles <span>/</span> Autonomous Navigation <span>/</span> ROS&nbsp;2</p>
 </div>
 <div class="hero">
 <div class="profile" role="group" aria-label="Contact and CV">
@@ -67,7 +74,7 @@
 </div>
 </section>
 <section id="ms-projects">
-<h2 class="section-title">MS Projects</h2>
+<h2 class="section-title">Masters Project</h2>
 <div class="grid">
 <div class="card">
 
@@ -96,10 +103,14 @@
 <span class="tag">ROS 2 Network</span><span class="tag">Telemetry Sync</span><span class="tag">Long-Range UAV</span>
 </div>
 <small>Video placeholder · Demo 3 pending</small></div>
+<div class="card">
+<h3>MUMT</h3>
+<p>Project description pending.</p>
+</div>
 </div>
 </section>
 <section id="bs-projects">
-<h2 class="section-title">BS Projects</h2>
+<h2 class="section-title">Undergraduate Project</h2>
 <div class="grid">
 <div class="card">
 
@@ -140,7 +151,7 @@
 </div>
 </section>
 <section id="industry-projects">
-<h2 class="section-title">Industrial Experience</h2>
+<h2 class="section-title">Industrial Projects</h2>
 <div class="grid">
 <div class="card">
 
@@ -172,7 +183,7 @@
 </div>
 <h3 class="subsection-title">Industrial training</h3>
 <ul class="gallery">
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/industrial-attachment.jpg"><span>Industrial attachment · M.I. Cement Factory Ltd. (Crown Cement), May–June 2017</span><small>View gallery ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/industrial-attachment.jpg"><span>Industrial attachment · M.I. Cement Factory Ltd. (Crown Cement), May–June 2017</span><small>View more ↗</small></a></li>
 </ul>
 </section>
 <section id="publications">
@@ -184,7 +195,7 @@
 <div class="item-details">
 <div class="item-header">
 <div class="item-title">RAMP: Risk-Aware Motion Planning for Human-Safe UAV Navigation</div>
-<span class="item-date">[Accepted]</span>
+<span class="item-date">Published ? 2026</span>
 </div>
 <div class="item-sub">The Journal of Korean Institute of Communications and Information Sciences (SCOPUS)</div>
 <div class="item-desc"><b>Md Mukidur Rahman</b>, Soo Young Shin</div>
@@ -479,17 +490,17 @@
 <section id="awards"><h2>Awards &amp; achievements</h2><p>Select an achievement to open its photo gallery.</p>
 <h3 class="subsection-title">Robotics &amp; innovation</h3>
 <ul class="gallery">
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/robo-app.jpg"><span>Runner-up · Line Follower Robot Competition, Intra RUET Robo-App Challenge</span><small>View gallery ↗</small></a></li>
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/etcell.jpg"><span>Top 12 · ETCell Weekend Idea Contest, 2014</span><small>View gallery ↗</small></a></li>
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/indian-rover.jpg"><span>Indian Rover Challenge 2018 · Team Ogrodoot, 6th place (participation certificate)</span><small>View gallery ↗</small></a></li>
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/robo-droid.jpg"><span>Participant · Robo-Droid Championship 2016, Line Follower Robot Competition</span><small>View gallery ↗</small></a></li>
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/robotour.jpg"><span>Participant · RoboTour &amp; Programming Contest, RUET, 2015</span><small>View gallery ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/robo-app.jpg"><span>Runner-up · Line Follower Robot Competition, Intra RUET Robo-App Challenge</span><small>View more ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/etcell.jpg"><span>Top 12 · ETCell Weekend Idea Contest, 2014</span><small>View more ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/indian-rover.jpg"><span>Indian Rover Challenge 2018 · Team Ogrodoot, 6th place (participation certificate)</span><small>View more ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/robo-droid.jpg"><span>Participant · Robo-Droid Championship 2016, Line Follower Robot Competition</span><small>View more ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/robotour.jpg"><span>Participant · RoboTour &amp; Programming Contest, RUET, 2015</span><small>View more ↗</small></a></li>
 </ul>
 <h3 class="subsection-title">Leadership &amp; service</h3>
 <ul class="gallery">
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/rsr-secretary.jpg"><span>Organizing Secretary · Robotic Society of RUET, 2017–18</span><small>View gallery ↗</small></a></li>
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/ogrodoot.jpg"><span>Team Leader · Team Ogrodoot, Robotic Society of RUET</span><small>View gallery ↗</small></a></li>
-<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/class-representative.jpg"><span>Class Representative · Mechatronics Engineering, RUET, 2016–17</span><small>View gallery ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/rsr-secretary.jpg"><span>Organizing Secretary · Robotic Society of RUET, 2017–18</span><small>View more ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/ogrodoot.jpg"><span>Team Leader · Team Ogrodoot, Robotic Society of RUET</span><small>View more ↗</small></a></li>
+<li><a class="cert" aria-haspopup="dialog" href="assets/certificates/class-representative.jpg"><span>Class Representative · Mechatronics Engineering, RUET, 2016–17</span><small>View more ↗</small></a></li>
 </ul>
 <h3 class="subsection-title">Scholarships</h3>
 <ul class="logo-list">

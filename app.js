@@ -68,6 +68,60 @@ function paintTerrain() {
 paintTerrain()
 window.addEventListener('resize', paintTerrain)
 
+const motion = document.querySelector('#motion')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const aircraft = document.querySelector('#aircraft')
+const rover = document.querySelector('#rover')
+const route = document.querySelector('#route')
+const trail = document.querySelector('#trail')
+let elapsed = 0, lastTime = 0, frame, running
+let flightLength, groundLength, scale
+function moveVehicles() {
+  // Follow each curve, turning at the ends.
+  function place(vehicle, path, length, period, start, air) {
+    const phase = 2 * Math.PI * (elapsed / period + start)
+    const distance = length * (.5 - .46 * Math.cos(phase))
+    const point = path.getPointAtLength(distance)
+    const ahead = path.getPointAtLength(distance + 1)
+    const slope = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI
+    const heading = Math.sin(phase) > 0 ? 1 : -1
+    const zoom = scale * (air ? .72 : 1)
+    const angle = slope + (air ? 90 * Math.tanh(6 * Math.sin(phase)) : 0)
+    vehicle.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle}) scale(${air ? zoom : zoom * heading} ${zoom})`)
+  }
+  place(aircraft, route, flightLength, 26000, .12, true)
+  place(rover, trail, groundLength, 42000, .64, false)
+}
+function layoutScene() {
+  const w = map.clientWidth, h = map.clientHeight
+  scale = Math.min(1, h / 390, w / 650 + .2)
+  route.setAttribute('d', `M24 ${h*.19} Q${w*.22} ${h*.07} ${w*.5} ${h*.16} T${w-24} ${h*.14}`)
+  trail.setAttribute('d', `M20 ${h*.92} Q${w*.25} ${h*.84} ${w*.5} ${h*.92} T${w-78} ${h*.89}`)
+  flightLength = route.getTotalLength()
+  groundLength = trail.getTotalLength()
+  moveVehicles()
+}
+function animate(time) {
+  if (lastTime) elapsed += Math.min(64, time - lastTime)
+  lastTime = time
+  moveVehicles()
+  frame = requestAnimationFrame(animate)
+}
+function setMotion(active) {
+  running = active
+  cancelAnimationFrame(frame)
+  lastTime = 0
+  if (active) frame = requestAnimationFrame(animate)
+  motion.textContent = active ? 'Ⅱ' : '▶'
+  motion.title = active ? 'Pause animation' : 'Play animation'
+  motion.setAttribute('aria-label', motion.title)
+}
+layoutScene()
+window.addEventListener('resize', layoutScene)
+motion.onclick = () => setMotion(!running)
+reduced.onchange = () => setMotion(!reduced.matches)
+setMotion(!reduced.matches)
+
 const sections = [...document.querySelectorAll('main section')]
 function highlightSection() {
   const current = sections.filter(s => s.getBoundingClientRect().top <= 125).pop()

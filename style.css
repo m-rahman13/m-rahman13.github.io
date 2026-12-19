@@ -19,7 +19,7 @@ nav a:hover,nav summary:hover,nav details[open] summary{color:var(--teal);text-d
 nav details{position:relative}
 nav summary{list-style:none;color:inherit}
 nav summary:after{content:" ▾"}
-nav details div{position:absolute;background:var(--card);box-shadow:0 8px 28px #00162b26;padding:12px;width:165px;border-radius:10px}
+nav details div{position:absolute;background:var(--card);box-shadow:0 8px 28px #00162b26;padding:12px;width:208px;border-radius:10px}
 nav a{display:block;padding:9px 0}
 button{border:1px solid var(--line);background:none;border-radius:50%;width:40px;height:40px;font-size:23px;color:inherit}
 #menu{display:none}
@@ -43,8 +43,13 @@ i{height:8px;width:8px;border-radius:50%;background:currentColor;box-shadow:0 0 
 .contact{justify-content:space-around;font-size:15px}
 .shortcuts a{border-bottom:1px solid;padding:4px 0;margin-right:12px}
 nav [aria-current]{color:var(--teal);box-shadow:inset 0 -2px currentColor}
-@media(prefers-reduced-motion:no-preference){#route{animation:flight 4s linear 1}@keyframes flight{to{stroke-dashoffset:-120}}}
-@media(max-width:900px){.sky svg{height:60%;top:0;opacity:.55;mask-image:linear-gradient(black 35%,transparent 70%)}}
+#motion{position:absolute;right:12px;bottom:10px;background:#082038;color:white;border-color:#78cbc2;font-size:16px}
+#ms-projects .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){
+#ms-projects .grid{grid-template-columns:1fr}
+.sky{height:380px}
+.sky p{padding-inline:8px}
+}
 main{counter-reset:n;padding-bottom:64px}
 section:not(#about){padding-top:58px;counter-increment:n}
 h2,h3,.item-title{color:var(--ink);line-height:1.3;letter-spacing:-.025em}
