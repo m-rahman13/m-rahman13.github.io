@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+<title id="title">ROS 2 UAV control handover</title>
+<desc id="desc">Before approval PC A holds the token. After approval PC B alone commands the UAV.</desc>
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#103653"/><stop offset="1" stop-color="#041526"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#86deff" opacity=".09"/></pattern>
+<g id="pc" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+<rect x="-54" y="-39" width="108" height="70" rx="7" fill="#0a2136"/>
+<path d="M-17 32L-21 43H21L17 32M-30 44H30" fill="none"/>
+<path d="M-36 7L-21 -8L-8 1L11 -18L34 4" fill="none" stroke-width="3"/>
+<circle cx="11" cy="-18" r="5" fill="currentColor"/>
+</g>
+<g id="uav" stroke-linecap="round">
+<path d="M-69 -24L67 24M-67 24L69 -24" stroke="#b1d3e3" stroke-width="12"/>
+<g transform="translate(-68 -25)"><ellipse rx="35" ry="11" fill="#beeaff" fill-opacity=".17" stroke="#aad2e8" stroke-width="2"/><path d="M-26 4L26 -4" stroke="#fff" stroke-width="5"/><circle r="6" fill="#42efdc"/></g><g transform="translate(-68 25)"><ellipse rx="35" ry="11" fill="#beeaff" fill-opacity=".17" stroke="#aad2e8" stroke-width="2"/><path d="M-26 4L26 -4" stroke="#fff" stroke-width="5"/><circle r="6" fill="#42efdc"/></g><g transform="translate(68 -25)"><ellipse rx="35" ry="11" fill="#beeaff" fill-opacity=".17" stroke="#aad2e8" stroke-width="2"/><path d="M-26 4L26 -4" stroke="#fff" stroke-width="5"/><circle r="6" fill="#42efdc"/></g><g transform="translate(68 25)"><ellipse rx="35" ry="11" fill="#beeaff" fill-opacity=".17" stroke="#aad2e8" stroke-width="2"/><path d="M-26 4L26 -4" stroke="#fff" stroke-width="5"/><circle r="6" fill="#42efdc"/></g>
+<path d="M-28 -18Q0 -34 28 -18L20 14H-20Z" fill="#edf7ff"/>
+<rect x="-14" y="11" width="28" height="21" rx="6" fill="#658ca4"/><circle cy="21" r="8" fill="#08223a" stroke="#54ede2" stroke-width="3"/>
+</g>
+</defs>
+<rect width="960" height="540" fill="url(#sky)"/><rect width="960" height="540" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#f5fbff" font-weight="bold">
+<text x="480" y="52" font-size="34">ROS 2  ·  UAV control handover</text>
+<path d="M40 77H920M480 96V503" stroke="#42627a" stroke-width="2"/>
+<circle cx="480" cy="278" r="31" fill="#194561"/><path d="M464 278H496M484 266L496 278L484 290" stroke="white" stroke-width="5" fill="none"/>
+<g transform="translate(245 0)">
+<text y="122" font-size="28" fill="#cae1f1">Before approval</text>
+<use href="#uav" y="194"/>
+<g transform="scale(1 1)">
+<path d="M-100 329V303Q-100 289 -84 289H-20V256" stroke="#49edce" stroke-width="6" fill="none"/>
+<path d="M-32 260L-20 240L-8 260Z" fill="#49edce"/>
+<path d="M100 329V289H54" stroke="#8ba8bd" stroke-width="4" stroke-dasharray="7 6" fill="none"/>
+<path d="M32 280L50 298M32 298L50 280" stroke="#ff997e" stroke-width="6"/>
+</g>
+<g transform="translate(-100 380)" color="#49edce">
+<use href="#pc"/><text y="80" font-size="30">PC A</text>
+<text y="119" font-size="25" fill="currentColor">Token holder</text></g><g transform="translate(100 380)" color="#a4bed1">
+<use href="#pc"/><text y="80" font-size="30">PC B</text>
+<text y="119" font-size="25" fill="currentColor">Standby</text></g>
+</g><g transform="translate(715 0)">
+<text y="122" font-size="28" fill="#cae1f1">After approval</text>
+<use href="#uav" y="194"/>
+<g transform="scale(-1 1)">
+<path d="M-100 329V303Q-100 289 -84 289H-20V256" stroke="#49edce" stroke-width="6" fill="none"/>
+<path d="M-32 260L-20 240L-8 260Z" fill="#49edce"/>
+<path d="M100 329V289H54" stroke="#8ba8bd" stroke-width="4" stroke-dasharray="7 6" fill="none"/>
+<path d="M32 280L50 298M32 298L50 280" stroke="#ff997e" stroke-width="6"/>
+</g>
+<g transform="translate(-100 380)" color="#a4bed1">
+<use href="#pc"/><text y="80" font-size="30">PC A</text>
+<text y="119" font-size="25" fill="currentColor">Standby</text></g><g transform="translate(100 380)" color="#49edce">
+<use href="#pc"/><text y="80" font-size="30">PC B</text>
+<text y="119" font-size="25" fill="currentColor">Token holder</text></g>
+</g>
+</g></svg>
