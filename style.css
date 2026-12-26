@@ -321,9 +321,14 @@ main:has(#research-exp) .mast::before{
 @media(max-width:900px){
   main:has(#research-exp) .mast::before{width:105%;height:125%;top:58%;background-size:cover;background-position:88% center}
 }
+main:has(#education) .mast{
+  --graduation:url('assets/images/graduation.webp');
+  background:#091724 var(--graduation) left 6% / cover no-repeat;
+}
 main:has(#education) .mast::before{
-  width:max(160%,calc(var(--height) * 2.6));left:77%;
-  background:url('assets/images/graduation.webp') center 75.5% / cover no-repeat;
+  width:calc(var(--height) * 1.88);height:180%;left:83%;
+  background:var(--graduation) center 63.5% / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 32%,#000 84%,transparent);
 }
 main:has(#experience){--panel:100% 100%}
 main:has(#awards){--photo:url('assets/images/drone-challenge-2025.jpg')}
