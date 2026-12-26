@@ -93,7 +93,7 @@ const mode = document.querySelector('#mode')
 function theme(dark) {
   document.documentElement.classList.toggle('dark', dark)
   mode.setAttribute('aria-pressed', String(dark))
-  mode.textContent = dark ? '☀' : '☾'
+  mode.title = dark ? 'Switch to light mode' : 'Switch to dark mode'
 }
 try { theme(localStorage.getItem('theme') === 'dark') } catch {}
 mode.onclick = () => {
