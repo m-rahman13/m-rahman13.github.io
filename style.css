@@ -159,6 +159,11 @@ body:has(#viewer[open]){overflow:hidden}
 .card h2,.skill-box h2,.subsection-title{font-size:21px;margin:0 0 12px}
 .subsection-title:not(:first-child){margin-top:30px}
 #content:focus{outline:none}
+main :is(p,li,.item-desc,.item-sub,.item-title,#recent li>span):not(.sky p,.gallery li,.logo-list>li){
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:auto;
+}
 
 .jump{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px}
 .jump a{border-bottom:1px solid currentColor;padding:5px 0}
