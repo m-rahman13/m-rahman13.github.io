@@ -314,7 +314,23 @@ a.institution:hover,a.institution:focus-visible{text-decoration-thickness:2px}
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,#040b1375,#050c14aa 50%,#040b1375);
 }
-main:has(#research-exp){--panel:100% 0}
+main:has(#research-exp) .mast{--height:27vw;background:#040e16}
+main:has(#research-exp) .mast::before{
+  width:100%;height:180%;aspect-ratio:auto;
+  background:url('assets/images/research-lab.webp') center / 100% auto no-repeat;
+}
+main:has(#research-exp) .mast::after{opacity:.57}
+main:has(#research-exp) .mast h1::after{width:27vw}
+@media(max-width:1000px){
+  main:has(#research-exp) .mast{padding:28px 0 26vw;min-height:0}
+  main:has(#research-exp) .mast::before{
+    left:0;top:auto;bottom:0;height:33.34vw;transform:none;animation-name:lab-zoom;
+    mask-image:linear-gradient(transparent,#000 26%);
+  }
+  main:has(#research-exp) .mast h1::after{width:60vw;margin-top:10px}
+  main:has(#research-exp) .jump{margin-top:5px}
+}
+@keyframes lab-zoom{to{transform:scale(1.035)}}
 main:has(#education){--panel:0 100%}
 main:has(#experience){--panel:100% 100%}
 main:has(#awards){--photo:url('assets/images/drone-challenge-2025.jpg')}
