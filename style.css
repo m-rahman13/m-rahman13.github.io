@@ -314,18 +314,23 @@ a.institution:hover,a.institution:focus-visible{text-decoration-thickness:2px}
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,#040b1375,#050c14aa 50%,#040b1375);
 }
-main:has(#research-exp) .mast{--height:27vw;background:#040e16}
+main:has(#research-exp) .mast{--height:35vw;background:#040e16}
 main:has(#research-exp) .mast::before{
-  width:100%;height:180%;aspect-ratio:auto;
-  background:url('assets/images/research-lab.webp') center / 100% auto no-repeat;
+  width:65%;height:36.58vw;left:67.5%;top:51%;
+  mask-image:linear-gradient(90deg,transparent,#000 12%);
+  background:url('assets/images/research-navigation.webp') center / cover no-repeat;
 }
-main:has(#research-exp) .mast::after{opacity:.57}
+main:has(#research-exp) .mast::after{opacity:.32}
 main:has(#research-exp) .mast h1::after{width:27vw}
+@media(min-width:1001px){
+  main:has(#research-exp) .mast>div{width:35%;margin:0}
+  main:has(#research-exp) .mast h1{font-size:4vw}
+}
 @media(max-width:1000px){
-  main:has(#research-exp) .mast{padding:28px 0 26vw;min-height:0}
+  main:has(#research-exp) .mast{padding:28px 0 54vw;min-height:0}
   main:has(#research-exp) .mast::before{
-    left:0;top:auto;bottom:0;height:33.34vw;transform:none;animation-name:lab-zoom;
-    mask-image:linear-gradient(transparent,#000 26%);
+    left:0;top:auto;bottom:0;width:100%;height:56.28vw;transform:none;animation-name:lab-zoom;
+    mask-image:linear-gradient(transparent,#000 12%);
   }
   main:has(#research-exp) .mast h1::after{width:60vw;margin-top:10px}
   main:has(#research-exp) .jump{margin-top:5px}
