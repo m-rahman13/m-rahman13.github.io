@@ -338,7 +338,8 @@ main:is(:has(#awards),:has(#ms-projects)) .mast::before{
   font:450 clamp(36px,5.2vw,86px)/1.15 Oswald,sans-serif;
   letter-spacing:.015em;text-shadow:0 2px 12px #0007;text-wrap:balance;
 }
-.sky h1{font:500 clamp(30px,4.5vw,76px)/1.2 var(--sans)}
+@font-face{font-family:Jost;src:url("fonts/jost.woff2") format("woff2");font-weight:400;font-display:swap}
+.sky h1{font:400 clamp(26px,8.4vw,80px)/1.15 Jost,var(--sans);letter-spacing:0}
 .mast h1::after,.sky h1::after{
   content:"";display:block;margin:18px auto 0;width:min(66vw,880px);
   height:clamp(5px,.8vw,12px);background:#02070c;
