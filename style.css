@@ -23,16 +23,14 @@ nav a:hover,nav summary:hover,nav details[open] summary{color:var(--teal);text-d
 nav a{display:block;padding:9px 0}
 button{border:1px solid var(--line);background:none;border-radius:50%;width:40px;height:40px;font-size:23px;color:inherit}
 #menu{display:none}
-#mode{position:relative;isolation:isolate;display:flex;flex:none;width:152px;height:38px;padding:3px;border-radius:24px;background:#e1e4e9;border:1px solid #bdc3cc;color:#424955;font:600 13px var(--sans)}
-.dark #mode{background:#131518;border-color:#52565c;color:#c3c6cc}
-#mode::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:20px;background:#306bbc;box-shadow:0 1px 3px #0003;z-index:-1}
-#mode[aria-pressed=true]::before{transform:translateX(100%)}
-#mode span{display:flex;align-items:center;justify-content:center;gap:5px;width:50%;height:100%}
-#mode svg{width:16px;height:16px;fill:currentColor}
-#mode[aria-pressed=false] span:first-child,#mode[aria-pressed=true] span:last-child{color:white}
-@media(prefers-reduced-motion:no-preference){#mode::before{transition:transform .22s ease}}
-@media(max-width:1160px){#mode{width:132px;font-size:12px}#mode span{gap:3px}}
-@media(max-width:410px){.bar{gap:6px}.brand{font-size:17px;gap:5px}#mode{width:122px}#mode svg{width:14px}}
+#mode{position:relative;display:flex;flex:none;align-items:center;justify-content:space-between;width:104px;height:40px;padding:0;border:0;border-radius:8px;font:600 11px var(--sans);color:var(--ink)}
+#mode::before,#mode::after{content:"";position:absolute;border-radius:20px}
+#mode::before{left:34px;width:36px;height:20px;background:linear-gradient(#5689ee,#84adff)}
+#mode::after{left:37px;width:14px;height:14px;background:white;box-shadow:0 1px 2px #24468044}
+#mode[aria-pressed=true]::after{transform:translateX(16px)}
+#mode[aria-pressed=false] span:last-child,#mode[aria-pressed=true] span:first-child{opacity:.65}
+@media(prefers-reduced-motion:no-preference){#mode::after{transition:transform .18s ease}}
+@media(max-width:410px){.bar{gap:6px}.brand{font-size:17px;gap:5px}}
 @media(max-width:350px){.brand{font-size:0;gap:0}}
 @media(min-width:1181px) and (max-width:1250px){.bar{width:96%;gap:10px}nav{gap:8px}}
 /* Flight map and researcher profile */
