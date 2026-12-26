@@ -46,11 +46,43 @@
 <div class="card">
 
 <div id="uav-control-handover" style="margin-bottom:14px;scroll-margin-top:100px">
-<video controls playsinline preload="metadata" poster="assets/images/uav-handover.svg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="UAV Control Handover — concept animation with simulated terminals">
+<video controls muted loop playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="UAV Control Handover — concept animation with simulated terminals">
 <source src="assets/uav-handover.mp4" type="video/mp4">
 <a href="assets/uav-handover.mp4">Watch UAV Control Handover</a>
 </video>
-<span class="demo-link">Concept animation · 22 s</span> · <a class="demo-link" href="assets/images/uav-handover.svg" target="_blank" rel="noopener">View diagram ↗</a>
+<span class="demo-link">Concept animation · 22 s</span>
+<script>
+{
+  const video = document.querySelector('#uav-control-handover video')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = false
+  let visitorPaused = false
+  let manual = false
+  function syncPlayback() {
+    if (!visible || document.hidden || (motion.matches && !manual)) {
+      video.pause()
+    } else if (!visitorPaused && video.paused) {
+      video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ })
+    }
+  }
+  video.addEventListener('play', () => {
+    visitorPaused = false
+    if (motion.matches) manual = true
+  })
+  video.addEventListener('pause', () => {
+    if (visible && !document.hidden && (!motion.matches || manual)) visitorPaused = true
+  })
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.35
+    syncPlayback()
+  }, {threshold: [0, 0.35]}).observe(video)
+  document.addEventListener('visibilitychange', syncPlayback)
+  motion.addEventListener('change', () => {
+    manual = false
+    syncPlayback()
+  })
+}
+</script>
 </div>
 <h3>UAV Control Handover</h3>
 <div class="meta">Funded by <a class="institution" href="https://wens.kumoh.ac.kr/" target="_blank" rel="noopener">WENS Lab</a> | 2025</div>
