@@ -259,3 +259,39 @@ if (demos.length && /^https?:$/.test(location.protocol)) {
   api.src = 'https://www.youtube.com/iframe_api'
   document.head.append(api)
 }
+
+// Keep the banner's bottom edge in the document flow while the title contracts.
+const banner = document.querySelector('.mast, .sky')
+if (banner) {
+  const root = document.documentElement
+  const bar = document.querySelector('header')
+  const track = document.createElement('div')
+  banner.before(track)
+  track.append(banner)
+  let full, travel
+  function redrawBanner() {
+    const offset = Math.min(travel, Math.max(0, window.scrollY))
+    track.classList.toggle('compact', offset === travel)
+    track.style.setProperty('--visible', (full - offset) + 'px')
+    track.style.setProperty('--open', 1 - offset / travel)
+    track.style.setProperty('--ratio', (full - offset) / full)
+  }
+  function measureBanner() {
+    track.className = ''
+    full = banner.offsetHeight
+    track.style.height = full + 'px'
+    track.style.setProperty('--full', full + 'px')
+    track.className = 'banner-track'
+    track.style.setProperty('--open', 0)
+    const compact = banner.matches('.sky') ? 72 : banner.firstElementChild.offsetHeight + 22
+    travel = Math.max(1, full - compact)
+    root.style.setProperty('--nav-height', bar.offsetHeight + 'px')
+    root.style.setProperty('--compact', compact + 'px')
+    track.style.setProperty('--travel', travel + 'px')
+    redrawBanner()
+  }
+  measureBanner()
+  new ResizeObserver(measureBanner).observe(bar)
+  document.fonts.ready.then(measureBanner)
+  window.addEventListener('scroll', redrawBanner, {passive:true})
+}
