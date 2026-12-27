@@ -14,9 +14,10 @@ iframe{display:block;margin:16px auto;border:0;box-shadow:0 4px 24px #12182025;b
 <header><label for="size">Mobile preview</label>
 <select id="size"><option>360 × 800</option><option selected>390 × 844</option><option>430 × 932</option></select>
 <a href="index.html" target="_blank" rel="noopener">Full website ↗</a></header>
-<iframe title="Portfolio at mobile size" src="index.html" width="390" height="844"></iframe>
+<iframe title="Portfolio at mobile size" width="390" height="844"></iframe>
 <script>
 const size=document.querySelector('select'), frame=document.querySelector('iframe');
+frame.src='index.html?preview='+Date.now();
 function fit(){
  const [w,h]=size.value.split(' × ').map(Number);
  const scale=Math.min(1,document.documentElement.clientWidth/w,Math.max(360,innerHeight-document.querySelector('header').offsetHeight-32)/h);
