@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
 <style>
 @media (prefers-reduced-motion:no-preference){
- .rim{animation:roll 24s linear infinite}
+ .rim{animation:roll 24s linear(0, .42 40%, .58 60%, 1) infinite}
  .mast-camera{transform-origin:73px 29px;animation:turn 24s ease-in-out infinite}
  .stereo{animation:look 24s ease-in-out infinite}
 }
@@ -14,7 +14,7 @@
  45%,55%{transform:translateX(0)}
 }
 /* The homepage mirrors the rover to face right. */
-@keyframes roll{45%,55%{transform:rotate(-4320deg)}to{transform:rotate(-8640deg)}}
+@keyframes roll{to{transform:rotate(-8640deg)}}
 </style>
 <g stroke="#22212c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#f6f4ed">
 <path d="M179 74V19m-10 14h20M80 72V38H60V27h30v45Z"/>
