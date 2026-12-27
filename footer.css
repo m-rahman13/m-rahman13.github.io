@@ -38,3 +38,12 @@
 .flight .update-info:hover,.flight .update-info[aria-expanded="true"]{background:#d2d4d6}
 #update-date{position:absolute;left:60px;bottom:12px;padding:9px 12px;border-radius:9px;background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0003;font:500 13px/18px var(--sans)}
 @media(max-width:650px){footer.flight{padding-bottom:64px}.flight .update-info{left:10px}#update-date{left:52px}}
+
+footer.flight .landing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;width:min(100%,1060px);text-align:left}
+.flight .destinations{justify-self:end;white-space:nowrap}
+.flight .copyright{grid-column:1/-1;font-size:14px;line-height:1.6;text-align:left}
+@media(max-width:650px){
+ footer.flight .landing{width:90%;grid-template-columns:1fr;gap:16px}
+ .flight .copyright{font-size:12px}
+ .flight .destinations{position:absolute;right:7%;bottom:12px;line-height:36px}
+}
