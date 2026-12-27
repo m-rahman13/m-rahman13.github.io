@@ -31,3 +31,5 @@
  .flight .landing{width:90%;font-size:clamp(11px,3vw,14px)}
  .flight{padding:46px 2%}
 }
+#menu svg{width:27.2px;height:27.2px}
+.sky{background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 32%,var(--bg))}
