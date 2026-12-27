@@ -394,3 +394,14 @@ main:is(:has(#awards),:has(#ms-projects)) .mast::before{
 }
 @keyframes wallpaper-breathe{to{transform:translate(-50%,calc(-50% + var(--shift,0px))) scale(1.045)}}
 @keyframes wallpaper-drift{to{background-position:42px -58px,-32px -37px,0 0}}
+
+/* Full-width navigation and portrait badge */
+header .bar{width:96%}
+header .brand{white-space:nowrap}
+header .brand img{border-radius:36% 64% 42% 58% / 58% 34% 66% 42% !important;object-fit:cover}
+@media(min-width:1181px){
+ header .brand img{width:44px;height:44px}
+ header .brand{gap:16px;font-size:23px}
+ header nav{margin-left:auto;gap:clamp(10px,calc(3vw - 26px),24px)}
+}
+@media(max-width:410px){header .bar{gap:5px}}
