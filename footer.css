@@ -1,6 +1,6 @@
 /* Abstract paper layers */
-.sky{width:100%;--height:clamp(196px,20.3vw,322px);padding-block:20px;container-type:inline-size}
-@media(max-width:600px){.sky{--height:168px}}
+.sky{width:100%;--height:clamp(225.4px,23.345vw,370.3px);padding-block:20px;container-type:inline-size}
+@media(max-width:600px){.sky{--height:193.2px}}
 .sky,.flight{--paper:#e1dedc;--type:#242126;--accent:#484068;color:var(--type);background:var(--paper)}
 .dark .sky,.dark .flight{--paper:#343136;--type:#faf9f7;--accent:#75ebce}
 .sky::before{width:103%;height:105%;left:50%;background:url("assets/abstract.svg") center/100% 100% no-repeat}
