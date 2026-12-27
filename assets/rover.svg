@@ -17,13 +17,22 @@
 @keyframes roll{to{transform:rotate(-8640deg)}}
 </style>
 <g stroke="#22212c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#f6f4ed">
-<path d="M179 74V19m-10 14h20M80 72V38H60V27h30v45Z"/>
+<path d="M80 72V38H60V27h30v45Z"/>
 <g class="mast-camera">
 <rect x="47" y="16" width="52" height="26" rx="6"/>
 <g class="stereo">
 <circle cx="61" cy="29" r="6" fill="#5eefd1"/><circle cx="84" cy="29" r="6" fill="#5eefd1"/>
 </g></g>
-<path d="M32 70 9 48l18-14m-16 15-7-15" fill="none"/>
+<path d="M126 52V8" stroke-width="7"/>
+<path d="M126 48V8" stroke="#f6f4ed" stroke-width="3"/>
+<rect x="120" y="36" width="12" height="18" rx="2"/>
+<path d="M161 65L176 40L185 47L174 65Z" fill="#9f86ed"/>
+<g transform="translate(188 32) rotate(40)">
+ <path d="M-26 0Q0 42 26 0Z" fill="#b4a1fb"/>
+ <ellipse rx="26" ry="8" fill="#f6f4ed"/>
+ <path d="M0 2V-12"/>
+ <circle cy="-12" r="5" fill="#65e5cc"/>
+</g>
 <path d="M27 82 41 65H193L211 82 189 99H44Z"/>
 <path d="M111 65V48h43l14 17Z" fill="#9f86ed"/>
 <path d="M30 82h178l-19 17H44Z" fill="#65e5cc"/>
@@ -35,7 +44,7 @@
   <circle r="27" fill="#282731" stroke="#25232c"/>
   <circle r="23" stroke="#918d9b" stroke-dasharray="3 6" fill="none"/>
   <circle r="16"/>
-  <path d="M0-16V0L14 8M0 0L-14 8" stroke-width="5"/>
+  <circle cy="-12" r="3" fill="#282731" stroke="none"/>
   <circle r="7" fill="#ad98fa"/>
  </g>
 </g>
