@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mobile preview · Md Mukidur Rahman</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9eaeb;color:#202224;font:15px system-ui}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:14px;background:white;border-bottom:1px solid #ccc}
+select,a{font:inherit;color:#17635f;padding:6px;border-radius:6px}
+iframe{display:block;margin:16px auto;border:0;box-shadow:0 4px 24px #12182025;background:white}
+</style>
+<header><label for="size">Mobile preview</label>
+<select id="size"><option>360 × 800</option><option selected>390 × 844</option><option>430 × 932</option></select>
+<a href="index.html" target="_blank" rel="noopener">Full website ↗</a></header>
+<iframe title="Portfolio at mobile size" src="index.html" width="390" height="844"></iframe>
+<script>
+const size=document.querySelector('select'), frame=document.querySelector('iframe');
+function fit(){
+ const [w,h]=size.value.split(' × ').map(Number);
+ const scale=Math.min(1,document.documentElement.clientWidth/w,Math.max(360,innerHeight-document.querySelector('header').offsetHeight-32)/h);
+ frame.width=w;frame.height=h;frame.style.zoom=scale;
+}
+size.onchange=fit;
+window.addEventListener('resize',fit);
+fit();
+</script>
+</html>
