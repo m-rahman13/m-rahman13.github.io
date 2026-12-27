@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 128">
+<style>
+@media (prefers-reduced-motion:no-preference){
+ .blade{animation:spin .32s linear infinite}
+ .rear{animation-direction:reverse;animation-delay:-.08s}
+ .gimbal{transform-origin:120px 70px;animation:scan 5s ease-in-out infinite alternate}
+ .lens{animation:aim 5s ease-in-out infinite alternate}
+}
+@keyframes scan{from{transform:rotate(19deg)}to{transform:rotate(-15deg)}}
+@keyframes aim{from{transform:translate(-6px,2px)}to{transform:translate(6px,-1px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<g stroke="#20202c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#f8f6ee">
+<g id="arms">
+<path d="M101 66 78 38H65v-8h17l30 22M104 73 88 103H73" fill="#9891c4"/>
+<rect x="62" y="24" width="18" height="13" rx="4" fill="#6cebcf"/>
+<path d="M86 70 35 62V51h12v5l46 3Z"/>
+<rect x="30" y="43" width="22" height="15" rx="4" fill="#6cebcf"/>
+<path d="M41 36v6M71 18v4"/>
+<g transform="translate(41 37) scale(1 .18)">
+ <ellipse rx="35" ry="35" opacity=".3"/>
+ <path class="blade" d="M-34 0H34" stroke="#faf8f3" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<g transform="translate(71 19) scale(1 .18)">
+ <ellipse rx="25" ry="25" opacity=".3"/>
+ <path class="blade rear" d="M-24 0H24" stroke="#faf8f3" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<use href="#arms" transform="translate(240) scale(-1 1)"/>
+<path d="M81 64 96 47Q120 40 144 47L159 64 150 78H90Z"/>
+<path d="M82 64h76l-8 14H90Z" fill="#a389fb"/>
+<path d="M104 53h32" stroke-width="3"/>
+<g class="gimbal">
+<rect x="101" y="70" width="38" height="29" rx="7"/>
+<g class="lens">
+<circle cx="120" cy="83" r="9" fill="#58dfcb"/><circle cx="122" cy="81" r="3" fill="white" stroke="none"/>
+</g></g>
+</g></svg>

@@ -9,10 +9,29 @@
 <main id="content" tabindex="-1">
 <section id="about" aria-label="About me">
 <div class="sky">
+<img class="sky-drone" src="assets/quad.svg?v=scan" alt="">
+<img class="sky-rover" src="assets/rover.svg" alt="">
 
 <h1>Md Mukidur Rahman</h1>
 <p class="topics"><span class="topic-list">Robotics Researcher <span>|</span> Mechatronics Engineer <span>|</span> Student <span>|</span> Technophile</span><span class="typed" aria-hidden="true"></span></p>
 <style>
+.sky-drone,.sky-rover{position:absolute;width:min(6%,95.4px);pointer-events:none}
+.sky-drone{right:3%;top:13%;transform:rotate(-7deg)}
+.sky-rover{left:0;bottom:0;transform:translate(0,4.67%) scaleX(-1)}
+@media(max-width:760px){
+ .sky-drone,.sky-rover{width:clamp(21px,6.4vw,30.6px)}
+ .sky-drone{top:2%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sky-drone{animation:drone-hover 4s ease-in-out infinite alternate}
+ .sky-rover{animation:rover-drive 24s linear infinite}
+}
+@keyframes rover-drive{
+ from{transform:translate(-100%,4.67%) scaleX(-1)}
+ 45%,55%{transform:translate(calc(50cqw - 50%),4.67%) scaleX(-1)}
+ to{transform:translate(100cqw,4.67%) scaleX(-1)}
+}
+@keyframes drone-hover{to{transform:translate(-6%,clamp(22px,3vw,48px)) rotate(-2deg)}}
 .sky .topics{color:#a21925;--accent:currentColor}
 .dark .sky .topics{color:#ffda56}
 .sky .topic-list,.sky .typed{color:inherit}

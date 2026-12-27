@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+<style>
+@media (prefers-reduced-motion:no-preference){
+ .rim{animation:roll 24s linear infinite}
+ .mast-camera{transform-origin:73px 29px;animation:turn 24s ease-in-out infinite}
+ .stereo{animation:look 24s ease-in-out infinite}
+}
+@keyframes turn{
+ 0%,41%,59%,100%{transform:translateX(-7px) scaleX(.64)}
+ 45%,55%{transform:scale(1.18)}
+}
+@keyframes look{
+ 0%,41%,59%,100%{transform:translateX(-6px)}
+ 45%,55%{transform:translateX(0)}
+}
+/* The homepage mirrors the rover to face right. */
+@keyframes roll{45%,55%{transform:rotate(-4320deg)}to{transform:rotate(-8640deg)}}
+</style>
+<g stroke="#22212c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#f6f4ed">
+<path d="M179 74V19m-10 14h20M80 72V38H60V27h30v45Z"/>
+<g class="mast-camera">
+<rect x="47" y="16" width="52" height="26" rx="6"/>
+<g class="stereo">
+<circle cx="61" cy="29" r="6" fill="#5eefd1"/><circle cx="84" cy="29" r="6" fill="#5eefd1"/>
+</g></g>
+<path d="M32 70 9 48l18-14m-16 15-7-15" fill="none"/>
+<path d="M27 82 41 65H193L211 82 189 99H44Z"/>
+<path d="M111 65V48h43l14 17Z" fill="#9f86ed"/>
+<path d="M30 82h178l-19 17H44Z" fill="#65e5cc"/>
+<path d="M29 113 78 87l41 26 44-26 44 26" stroke-width="9" fill="none"/>
+<path d="M29 113 78 87l41 26 44-26 44 26" stroke="#c8c1df" stroke-width="3" fill="none"/>
+<path d="M58 74h22m65 0h31"/>
+<g id="wheel" transform="translate(31 114)">
+ <g class="rim">
+  <circle r="27" fill="#282731" stroke="#25232c"/>
+  <circle r="23" stroke="#918d9b" stroke-dasharray="3 6" fill="none"/>
+  <circle r="16"/>
+  <path d="M0-16V0L14 8M0 0L-14 8" stroke-width="5"/>
+  <circle r="7" fill="#ad98fa"/>
+ </g>
+</g>
+<use href="#wheel" x="88"/><use href="#wheel" x="176"/>
+</g></svg>
