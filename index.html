@@ -11,13 +11,15 @@
 <div class="sky">
 
 <h1>Md Mukidur Rahman</h1>
-<p class="topics"><span class="topic-list">Aerial Robotics <span>/</span> Ground Vehicles <span>/</span> Autonomous Navigation <span>/</span> ROS&nbsp;2</span><span class="typed" aria-hidden="true"></span></p>
+<p class="topics"><span class="topic-list">Robotics Researcher <span>|</span> Mechatronics Engineer <span>|</span> Graduate Researcher at WENS Lab</span><span class="typed" aria-hidden="true"></span></p>
 <style>
 .sky .topic-list,.sky .typed{color:inherit}
 .sky .typed{display:none}
+@media(max-width:500px){.sky .topics{width:92%;font-size:clamp(10px,3.55vw,13px)}}
 @media(prefers-reduced-motion:no-preference){
   .sky .cycling .topic-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .sky .cycling .typed{display:inline-block;white-space:nowrap}
+  .sky .cycling .typed{display:inline-block;white-space:nowrap;font-size:clamp(10px,3.55vw,1em)}
+  .sky .cycling .typed::before{content:"I am a "}
   .typed::after{content:"_";color:var(--accent);animation:cursor-blink 1s steps(1) infinite}
 }
 @keyframes cursor-blink{50%{opacity:0}}
@@ -25,7 +27,7 @@
 <script>
 (() => {
   const line = document.querySelector('.sky .topics')
-  const words = line.querySelector('.topic-list').textContent.split(' / ')
+  const words = line.querySelector('.topic-list').textContent.split(' | ')
   const output = line.querySelector('.typed')
   const motion = matchMedia('(prefers-reduced-motion: no-preference)')
   let timer
