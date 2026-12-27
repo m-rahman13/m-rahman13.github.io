@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 232">
+<defs>
+ <linearGradient id="light" x2="0" y2="1">
+  <stop stop-color="#faffed"/><stop offset=".45" stop-color="#57ffe0" stop-opacity=".85"/>
+  <stop offset="1" stop-color="#32dfef" stop-opacity="0"/>
+ </linearGradient>
+</defs>
 <style>
 @media (prefers-reduced-motion:no-preference){
  .blade{animation:spin .32s linear infinite}
  .rear{animation-direction:reverse;animation-delay:-.08s}
- .gimbal{transform-origin:120px 78px;animation:scan 5s ease-in-out infinite alternate}
+ .gimbal{transform-origin:120px 70px;animation:scan 5s ease-in-out infinite alternate}
  .lens{animation:aim 5s ease-in-out infinite alternate}
 }
 @keyframes scan{from{transform:rotate(19deg)}to{transform:rotate(-15deg)}}
@@ -12,33 +18,29 @@
 </style>
 <g stroke="#20202c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#f8f6ee">
 <g id="arms">
- <path d="M100 61 65 31V20h13l33 30" fill="#a492ee"/>
- <path d="M98 68 75 111H60" fill="none" stroke-width="10"/>
- <path d="M98 68 75 111H60" fill="none" stroke="#faf8f3" stroke-width="4"/>
- <path d="M96 75 29 57V45h17l48 14Z" fill="#64ead0"/>
- <rect x="27" y="38" width="21" height="20" rx="6"/>
- <rect x="60" y="16" width="18" height="16" rx="5"/>
- <g transform="translate(69 12) scale(.82 .19)">
-  <circle r="35" opacity=".35"/>
-  <path class="blade rear" d="M-35-8Q-12-13 0-4L35-8V8Q12 13 0 4L-35 8Z" fill="#70f5dc"/>
- </g>
- <g transform="translate(37 35) scale(1 .22)">
-  <circle r="35" opacity=".35"/>
-  <path class="blade" d="M-35-8Q-12-13 0-4L35-8V8Q12 13 0 4L-35 8Z"/>
- </g>
+<path d="M101 66 78 38H65v-8h17l30 22M104 73 88 103H73" fill="#9891c4"/>
+<rect x="62" y="24" width="18" height="13" rx="4" fill="#6cebcf"/>
+<path d="M86 70 35 62V51h12v5l46 3Z"/>
+<rect x="30" y="43" width="22" height="15" rx="4" fill="#6cebcf"/>
+<path d="M41 36v6M71 18v4"/>
+<g transform="translate(41 37) scale(1 .18)">
+ <ellipse rx="35" ry="35" opacity=".3"/>
+ <path class="blade" d="M-34 0H34" stroke="#faf8f3" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<g transform="translate(71 19) scale(1 .18)">
+ <ellipse rx="25" ry="25" opacity=".3"/>
+ <path class="blade rear" d="M-24 0H24" stroke="#faf8f3" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
 </g>
 <use href="#arms" transform="translate(240) scale(-1 1)"/>
-<path d="M78 56 99 33H141L162 56 143 78H97Z"/>
-<path d="M78 56H162L143 78H97Z" fill="#9582ed"/>
-<rect x="95" y="45" width="50" height="18" rx="9" fill="#20202c"/>
-<path d="M102 54h9m18 0h9" stroke="#67ffdf" stroke-width="6"/>
+<path d="M81 64 96 47Q120 40 144 47L159 64 150 78H90Z"/>
+<path d="M82 64h76l-8 14H90Z" fill="#a389fb"/>
+<path d="M104 53h32" stroke-width="3"/>
 <g class="gimbal">
- <path d="M120 78v14" stroke-width="11"/>
- <rect x="97" y="86" width="46" height="31" rx="12"/>
- <g class="lens">
-  <circle cx="120" cy="101" r="12" fill="#58dfcb"/>
-  <circle cx="120" cy="101" r="6" fill="#20202c"/>
-  <circle cx="123" cy="98" r="3" fill="white" stroke="none"/>
- </g>
-</g>
+<rect x="101" y="70" width="38" height="29" rx="7"/>
+<g class="lens">
+<path d="M120 84L60 230H180Z" stroke="none" fill="url(#light)" opacity=".4"/>
+<path d="M60 230L120 84 180 230M90 230L120 84 150 230M120 84V230" fill="none" stroke="url(#light)" stroke-width="3"/>
+<circle cx="120" cy="83" r="9" fill="#58dfcb"/><circle cx="122" cy="81" r="3" fill="white" stroke="none"/>
+</g></g>
 </g></svg>
