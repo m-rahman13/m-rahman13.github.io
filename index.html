@@ -11,7 +11,51 @@
 <div class="sky">
 
 <h1>Md Mukidur Rahman</h1>
-<p>Aerial Robotics <span>/</span> Ground Vehicles <span>/</span> Autonomous Navigation <span>/</span> ROS&nbsp;2</p>
+<p class="topics"><span class="topic-list">Aerial Robotics <span>/</span> Ground Vehicles <span>/</span> Autonomous Navigation <span>/</span> ROS&nbsp;2</span><span class="typed" aria-hidden="true"></span></p>
+<style>
+.sky .topic-list,.sky .typed{color:inherit}
+.sky .typed{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .sky .cycling .topic-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sky .cycling .typed{display:inline-block;white-space:nowrap}
+  .typed::after{content:"_";color:var(--accent);animation:cursor-blink 1s steps(1) infinite}
+}
+@keyframes cursor-blink{50%{opacity:0}}
+</style>
+<script>
+(() => {
+  const line = document.querySelector('.sky .topics')
+  const words = line.querySelector('.topic-list').textContent.split(' / ')
+  const output = line.querySelector('.typed')
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+  let timer
+  function start() {
+    clearTimeout(timer)
+    line.classList.toggle('cycling', motion.matches)
+    if (!motion.matches || document.hidden) return
+    let index = 0, length = 0, deleting = false
+    function tick() {
+      const word = words[index]
+      length += deleting ? -1 : 1
+      output.textContent = word.slice(0, length)
+      let delay = deleting ? 42 : 80
+      if (length === word.length) {
+        deleting = true
+        delay = 1700
+      } else if (!length) {
+        deleting = false
+        index = (index + 1) % words.length
+        delay = 250
+      }
+      timer = setTimeout(tick, delay)
+    }
+    tick()
+  }
+  motion.addEventListener('change', start)
+  document.addEventListener('visibilitychange', start)
+  start()
+})()
+</script>
 </div>
 <div class="hero">
 <div class="profile" role="group" aria-label="Contact and CV">
