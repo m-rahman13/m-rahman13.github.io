@@ -21,7 +21,8 @@
 @media(prefers-reduced-motion:no-preference){
   .sky .cycling .topic-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .sky .cycling .typed{display:inline-block;white-space:nowrap;font-size:clamp(11.5px,4.0825vw,1.15em)}
-  .sky .cycling .typed::before{content:"I am a "}
+  .sky .cycling .typed::before{content:"I am a ";color:#000}
+  .dark .sky .cycling .typed::before{color:#fff}
   .typed::after{content:"_";color:var(--accent);animation:cursor-blink 1s steps(1) infinite}
 }
 @keyframes cursor-blink{50%{opacity:0}}
