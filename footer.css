@@ -9,7 +9,7 @@
 .sky h1{font-size:min(6.25cqw,64px)}
 .sky p{font:500 clamp(12px,1.22vw,19px)/1.6 var(--mono);width:64%;white-space:normal}
 .sky span{color:var(--accent)}
-.flight{position:relative;isolation:isolate;margin-top:38px;overflow:hidden;text-align:left;padding:45px 5%}
+.flight{background:var(--bg);position:relative;isolation:isolate;margin-top:38px;overflow:hidden;text-align:left;padding:45px 5%}
 .flight::before{content:"";position:absolute;inset:-20% -9%;z-index:-1;background:url("assets/abstract.svg") center/100% 100% no-repeat;transform:rotate(180deg)}
 .flight .landing{display:flex;justify-content:space-between;align-items:center;gap:24px;width:min(74%,1060px);margin:auto}
 .flight strong{display:block;font:500 clamp(28px,2.7vw,40px)/1.25 Jost,var(--sans);margin-bottom:6px}
