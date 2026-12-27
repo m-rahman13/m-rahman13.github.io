@@ -1,0 +1,30 @@
+.robotics{position:relative;isolation:isolate;overflow:hidden;background:#080f20;color:#e1ecfa;padding:27px 5%;font:500 14px/1.65 var(--mono);border-top:3px solid #344453}
+.robotics .field{position:absolute;inset:0;z-index:-1;background:url("assets/terrain.svg") center bottom/100% 100% no-repeat}
+.robotics .reach{margin:auto;max-width:680px;width:56%;padding:18px 20px;background:none}
+.robotics strong{display:block;font:700 27px/1.3 var(--mono);color:#ffda64}
+.robotics .field::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 12%,#080f20ec 33% 67%,transparent 88%)}
+.robotics strong{margin-bottom:12px;letter-spacing:-.03em}
+@media(max-width:760px){.robotics .field::before{background:linear-gradient(#080f20,transparent 35%)}}
+.robotics a{color:#8fe9ea;text-decoration:underline;text-underline-offset:4px}
+.robotics a:hover{color:white}
+.robotics .reach div{font-size:12px;color:#bdcbe0;margin-top:18px}
+.robotics .field i{position:absolute;display:block;height:auto;border-radius:0;background:transparent center/contain no-repeat;box-shadow:none}
+.robotics .uav{width:min(12vw,130px);aspect-ratio:2;left:5%;top:19%;background-image:url("assets/uav-pixel.svg")!important}
+.robotics .uav::after{content:"";position:absolute;top:85%;left:-10%;width:120%;height:145%;clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-conic-gradient(from 145deg at 50% 0,#68fff99c 0deg 1deg,transparent 1deg 9deg),linear-gradient(#5cf7ef66,#27ede610);transform-origin:50% 0}
+.robotics .rover{width:min(13vw,150px);aspect-ratio:2;right:5%;bottom:10%;background-image:url("assets/rover-pixel.svg")!important}
+@media(prefers-reduced-motion:no-preference){
+ .robotics .uav{animation:survey 6s ease-in-out infinite alternate}
+ .robotics .uav::after{animation:sweep 3s ease-in-out infinite alternate}
+ .robotics .rover{animation:traverse 12s ease-in-out infinite alternate}
+}
+@keyframes survey{0%{transform:translate(-16%,12%)}50%{transform:translate(0,-8%)}100%{transform:translate(24%,5%)}}
+@keyframes sweep{from{transform:skewX(-18deg)}to{transform:skewX(18deg)}}
+@keyframes traverse{from{transform:translateX(22%)}to{transform:translateX(-25%)}}
+@media(max-width:760px){
+ .robotics{padding:20px 12px 134px;font-size:13px}
+ .robotics .reach{width:100%;padding:10px 2px}
+ .robotics .field{top:auto;height:160px;background-size:150% 100%}
+ .robotics .uav{width:94px;top:22%;left:10%}
+ .robotics .rover{width:110px;right:10%}
+ .robotics .reach div{font-size:11px}
+}
