@@ -190,3 +190,30 @@ if (demos.length && /^https?:$/.test(location.protocol)) {
 }
 
 
+
+const siteFooter = document.querySelector('footer.flight')
+if (siteFooter) {
+  const info = document.createElement('button')
+  info.type = 'button'
+  info.className = 'update-info'
+  info.setAttribute('aria-label', 'Last update')
+  info.setAttribute('aria-controls', 'update-date')
+  info.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v2"/></svg>'
+  const note = document.createElement('span')
+  note.id = 'update-date'
+  note.setAttribute('role', 'status')
+  function showDate(open) {
+    info.setAttribute('aria-expanded', String(open))
+    note.hidden = !open
+    note.textContent = open ? 'Last updated ' + new Date(document.lastModified).toLocaleDateString('en-US', {dateStyle:'long'}) : ''
+  }
+  showDate(false)
+  siteFooter.append(info, note)
+  info.onclick = () => showDate(note.hidden)
+  document.addEventListener('click', e => {
+    if (!note.hidden && !info.contains(e.target) && e.target !== note) showDate(false)
+  })
+  info.addEventListener('keydown', e => {
+    if (e.key === 'Escape') showDate(false)
+  })
+}
