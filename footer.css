@@ -1,9 +1,11 @@
 /* Abstract paper layers */
+.sky{width:70%;margin-inline:auto;container-type:inline-size}
 .sky,.flight{--paper:#e1dedc;--type:#242126;--accent:#484068;color:var(--type);background:var(--paper)}
 .dark .sky,.dark .flight{--paper:#343136;--type:#faf9f7;--accent:#75ebce}
 .sky::before{width:103%;height:105%;left:50%;background:url("assets/abstract.svg") center/100% 100% no-repeat}
 .sky::after,.sky h1::after{content:none}
 .sky h1,.sky p{color:inherit;text-shadow:none}
+.sky h1{font-size:min(6.25cqw,64px)}
 .sky p{font:500 clamp(12px,1.22vw,19px)/1.6 var(--mono);width:64%;white-space:normal}
 .sky span{color:var(--accent)}
 .flight{position:relative;isolation:isolate;margin-top:38px;overflow:hidden;text-align:left;padding:45px 5%}
@@ -18,13 +20,13 @@
 @media(max-width:1100px){
  .flight .landing{flex-direction:column;gap:12px;text-align:center}
  .flight::before{inset:-10% -5%}
- .sky h1{font-size:6vw}
+ .sky h1{font-size:6.4cqw}
 }
 @media(max-width:650px){
  .sky::before{background-size:117% 100%}
  .flight::before{inset:-10% -13%}
  .sky p{width:78%;font-size:clamp(11px,3vw,15px)}
- .sky h1{font-size:7.1vw;padding:0}
+ .sky h1{font-size:clamp(20px,7cqw,32px);padding:0;width:84%}
  .flight .landing{width:90%;font-size:clamp(11px,3vw,14px)}
  .flight{padding:46px 2%}
 }
