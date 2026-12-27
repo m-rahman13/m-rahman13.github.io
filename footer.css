@@ -1,15 +1,19 @@
-.flight{--sea:#a4deda;--pen:#132e34;padding:0;background:var(--bg);color:var(--pen);text-align:left}
+.flight{--sea:#a4deda;--pen:#132e34;padding:0;margin-top:32px;background:var(--sea);border-radius:20px 20px 0 0;color:var(--pen);text-align:left}
 .dark .flight{--sea:#19464a;--pen:#edf9f5}
-.flight .air{height:70px;position:relative;color:var(--sea);overflow:hidden}
-.flight svg{position:absolute;width:120%;height:62px;bottom:-1px;left:-10%}
-.flight .landing{background:var(--sea);display:flex;align-items:center;justify-content:space-between;padding:5px max(5%,(100% - 1160px)/2) 34px;gap:22px}
-.flight strong{display:block;font:500 clamp(30px,3vw,42px)/1.2 Jost,var(--sans);letter-spacing:-.03em;margin-bottom:5px}
+.flight .air{height:96px;background:#ff834b;border-radius:20px 20px 0 0;position:relative;color:var(--sea);overflow:hidden}
+.flight .wave{position:absolute;width:120%;height:96px;bottom:-1px;left:-10%}
+.flight .letter{position:absolute;left:calc(50% - 75px);top:0;width:150px;height:96px}
+.dark .flight .air{background:#d87250}
+.flight .landing{background:var(--sea);display:flex;align-items:center;justify-content:space-between;padding:0px max(5%,(100% - 1160px)/2) 34px;gap:22px}
+.flight strong{display:block;font:700 clamp(30px,3vw,42px)/1.2 var(--sans);letter-spacing:-.03em;margin-bottom:5px}
 .flight a{color:inherit;font:600 14px/1.7 var(--sans);text-underline-offset:5px}
 .flight .destinations{font-size:14px;line-height:2}
 .flight .destinations a{border-bottom:1px solid currentColor;padding:6px 0}
 .flight .destinations a:hover{text-decoration:none;box-shadow:0 1px currentColor}
-@media(max-width:830px){.flight .landing{flex-direction:column;text-align:center;padding-top:12px}.flight a,.flight .destinations{font-size:13px}}
+@media(max-width:930px){.flight .landing{flex-direction:column;text-align:center;padding-top:12px}.flight a,.flight .destinations{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){
- .flight svg{animation:horizon 12s ease-in-out infinite alternate}
+ .flight .letter{animation:bob 3s ease-in-out infinite alternate}
+ .flight .wave{animation:horizon 12s ease-in-out infinite alternate}
 }
 @keyframes horizon{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+@keyframes bob{from{transform:translate(-4px,4px) rotate(-3deg)}to{transform:translate(4px,-5px) rotate(4deg)}}
