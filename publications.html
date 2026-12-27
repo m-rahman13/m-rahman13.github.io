@@ -190,28 +190,24 @@
 </section>
 <section id="focus"><h2>Research Interests</h2>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><g id="drone" stroke-width="5"><path d="M-35-28L35 28M-35 28L35-28" stroke-width="9"/><circle cx="-35" cy="-28" r="18" fill="white"/><circle cx="35" cy="-28" r="18" fill="white"/><circle cx="-35" cy="28" r="18" fill="white"/><circle cx="35" cy="28" r="18" fill="white"/><rect x="-16" y="-22" width="32" height="44" rx="10" fill="#22baa9"/><path d="M-7 2L0-7 7 2" stroke="white" stroke-width="4"/></g></defs></svg>
+<style>
+#focus .interests{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 0;padding:30px 0;background:var(--card)}
+#focus .interests:first-of-type{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+#focus figure{flex:0 0 25%;min-width:0}
+#focus figure img{display:block;width:78%;max-width:196px;aspect-ratio:1;margin:auto}
+#focus figcaption{text-align:center;font-weight:600;padding:0 6px}
+@media(max-width:760px){#focus figure{flex-basis:50%}#focus figure img{max-width:148px}}
+</style>
 <div class="interests">
-<figure><svg viewBox="0 0 180 180" aria-hidden="true" stroke="#173653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M25 139Q72 169 120 134T151 79" stroke="#0d968b" stroke-dasharray="5 9"/>
-<circle cx="151" cy="76" r="7" fill="#ffb654"/>
-<use href="#drone" transform="translate(78 78) rotate(-14) scale(1.06)"/></svg><figcaption>UAV Control and Navigation</figcaption></figure>
-<figure><svg viewBox="0 0 180 180" aria-hidden="true" stroke="#173653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M90 40L43 127H137Z" stroke="#0d968b" stroke-dasharray="4 8"/>
-<use href="#drone" transform="translate(90 41) scale(.65)"/>
-<use href="#drone" transform="translate(43 127) scale(.65)"/>
-<use href="#drone" transform="translate(137 127) scale(.65)"/>
-<circle cx="90" cy="97" r="7" fill="#ffb654"/></svg><figcaption>Multi-Agent Systems</figcaption></figure>
-<figure><svg viewBox="0 0 180 180" aria-hidden="true" stroke="#173653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M35 51Q90 9 145 51M52 68Q90 39 128 68M70 84Q90 69 110 84" stroke="#0d968b" stroke-width="7"/>
-<rect x="24" y="100" width="132" height="49" rx="15" fill="#173653"/>
-<g fill="#22baa9" stroke="white"><circle cx="53" cy="124" r="13"/><circle cx="127" cy="124" r="13"/></g>
-<circle cx="90" cy="124" r="5" fill="#ffb654" stroke="none"/></svg><figcaption>Robot Perception</figcaption></figure>
-<figure><svg viewBox="0 0 180 180" aria-hidden="true" stroke="#173653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke-width="5"><circle cx="65" cy="69" r="43"/><circle cx="115" cy="69" r="43" stroke="#0d968b"/><circle cx="90" cy="113" r="43" stroke="#efa235"/></g>
-<path d="M90 68L108 78V99L90 109 72 99V78Z" fill="#22baa9" stroke="#edf6f8" stroke-width="8"/>
-<path d="M90 68L108 78V99L90 109 72 99V78ZM72 78L90 89 108 78M90 89V109" stroke-width="3"/></svg><figcaption>Sensor Fusion</figcaption></figure>
-<figure><svg viewBox="0 0 180 180" aria-hidden="true" stroke="#173653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="27" y="27" width="126" height="126" rx="14" fill="white"/>
-<path d="M69 28V152M111 28V152M28 69H152M28 111H152" stroke="#cce0e6" stroke-width="3"/>
-<path d="M48 132V90H90V48H112" stroke="#0d968b" stroke-width="6"/>
-<circle cx="48" cy="132" r="10" fill="#173653"/>
-<path d="M132 32L137 42 148 44 140 52 142 63 132 58 122 63 124 52 116 44 127 42Z" fill="#ffb654" stroke="none"/></svg><figcaption>Reinforcement Learning</figcaption></figure>
-<figure><svg viewBox="0 0 180 180" aria-hidden="true" stroke="#173653" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M25 65L68 40M25 65L68 90M25 115L68 90M25 115L68 140M68 40L112 40M68 40L112 90M68 90L112 40M68 90L112 90M68 90L112 140M68 140L112 90M68 140L112 140M112 40L155 65M112 90L155 65M112 90L155 115M112 140L155 115" stroke="#7295a7" stroke-width="2.5"/><circle cx="25" cy="65" r="10" fill="white"/><circle cx="25" cy="115" r="10" fill="white"/><circle cx="68" cy="40" r="10" fill="#22baa9"/><circle cx="68" cy="90" r="10" fill="#22baa9"/><circle cx="68" cy="140" r="10" fill="#22baa9"/><circle cx="112" cy="40" r="10" fill="#22baa9"/><circle cx="112" cy="90" r="10" fill="#22baa9"/><circle cx="112" cy="140" r="10" fill="#22baa9"/><circle cx="155" cy="65" r="10" fill="#ffb654"/><circle cx="155" cy="115" r="10" fill="#ffb654"/></svg><figcaption>Deep Learning</figcaption></figure>
+<figure><img loading="lazy" src="assets/images/topic-flight.svg" alt=""><figcaption>UAV Control and Navigation</figcaption></figure>
+<figure><img loading="lazy" src="assets/images/topic-perception.svg" alt=""><figcaption>Robot Perception</figcaption></figure>
+<figure><img loading="lazy" src="assets/images/topic-slam.svg" alt=""><figcaption><abbr title="Simultaneous Localization and Mapping" style="text-decoration:none">SLAM</abbr></figcaption></figure>
+<figure><img loading="lazy" src="assets/images/topic-agents.svg" alt=""><figcaption>Multi-Agent Systems</figcaption></figure>
+</div>
+<div class="interests">
+<figure><img loading="lazy" src="assets/images/topic-fusion.svg" alt=""><figcaption>Sensor Fusion</figcaption></figure>
+<figure><img loading="lazy" src="assets/images/topic-rl.svg" alt=""><figcaption>Reinforcement Learning</figcaption></figure>
+<figure><img loading="lazy" src="assets/images/topic-deep.svg" alt=""><figcaption>Deep Learning</figcaption></figure>
 </div></section>
 </main><footer class="flight">
 <div class="landing">
